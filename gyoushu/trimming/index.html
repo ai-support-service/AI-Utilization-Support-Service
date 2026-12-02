@@ -76,7 +76,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:3
 .kit{background:var(--white);border:2px solid var(--ink2);border-radius:18px;padding:22px 24px;margin:16px 0;}
 .kit-nm{font-size:18px;font-weight:800;}
 .kit-price{font-size:30px;font-weight:800;line-height:1.2;margin:4px 0;font-variant-numeric:tabular-nums;}
-.kit-price small{font-size:13px;color:var(--muted);}
+.kit-price small{white-space:nowrap;font-size:13px;color:var(--muted);}
 .kit-note{font-size:13px;color:var(--muted);}
 .note{background:var(--amber-l);border-radius:12px;padding:14px 18px;font-size:13.5px;color:#7C4A03;margin:14px 0;}
 .tbl{overflow-x:auto;margin:10px 0 16px;}
@@ -155,7 +155,7 @@ footer a{color:var(--muted);margin:0 8px;}
 <body>
 <header class="hdr">
   <a class="hdr-brand" href="../../"><img class="logo-img" src="../../logo.svg" width="160" height="52" alt="AI活用支援サービス" style="height:44px;width:auto;display:block"></a>
-  <a href="https://line.me/R/ti/p/@974udygc" class="btn-line sm" onclick="trackLineClick();">LINEで相談</a>
+  <a href="https://line.me/R/ti/p/@974udygc" class="btn-line sm" onclick="trackLineClick();">相談してみたい</a>
 </header>
 <nav class="crumb" aria-label="パンくず"><a href="../../">トップ</a> ＞ <a href="../">業種から探す</a> ＞ トリミング</nav>
 <main>
@@ -231,7 +231,7 @@ footer a{color:var(--muted);margin:0 8px;}
 <div class="sticky-line pre"><a href="../../moushikomi/?item=daicho&gyoushu=trimming" class="btn-apply" onclick="trackMoushikomi();">見てみたい</a><a href="https://line.me/R/ti/p/@974udygc" class="btn-line" onclick="trackLineClick();">相談してみたい</a></div>
 <script>
 (function(){var s=document.querySelector('.sticky-line');if(!s)return;
-var gate=document.querySelector('.shots')||document.querySelector('.ggrid');
+var gate=document.querySelector('.shots')||document.querySelector('.ggrid')||document.querySelector('.kgate');
 var t=[].slice.call(document.querySelectorAll('.cta-box,.end-cta,footer'));
 function upd(){var past=!gate||gate.getBoundingClientRect().bottom<0;var vis=t.some(function(x){var r=x.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;});s.classList.toggle('pre',!past||vis);}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();

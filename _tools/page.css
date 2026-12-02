@@ -38,7 +38,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:3
 .kit{background:var(--white);border:2px solid var(--ink2);border-radius:18px;padding:22px 24px;margin:16px 0;}
 .kit-nm{font-size:18px;font-weight:800;}
 .kit-price{font-size:30px;font-weight:800;line-height:1.2;margin:4px 0;font-variant-numeric:tabular-nums;}
-.kit-price small{font-size:13px;color:var(--muted);}
+.kit-price small{white-space:nowrap;font-size:13px;color:var(--muted);}
 .kit-note{font-size:13px;color:var(--muted);}
 .note{background:var(--amber-l);border-radius:12px;padding:14px 18px;font-size:13.5px;color:#7C4A03;margin:14px 0;}
 .tbl{overflow-x:auto;margin:10px 0 16px;}

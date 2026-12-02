@@ -58,7 +58,7 @@ def head(title, desc, url, depth, label, extra_ld=""):
 <body>
 <header class="hdr">
   <a class="hdr-brand" href="{up}"><img class="logo-img" src="{up}logo.svg" width="160" height="52" alt="AI活用支援サービス" style="height:44px;width:auto;display:block"></a>
-  <a href="{LINE}" class="btn-line sm" onclick="trackLineClick();">LINEで相談</a>
+  <a href="{LINE}" class="btn-line sm" onclick="trackLineClick();">相談してみたい</a>
 </header>
 """
 
@@ -68,7 +68,7 @@ def foot(depth, apply_href):
 <div class="sticky-line pre"><a href="{apply_href}" class="btn-apply" onclick="trackMoushikomi();">見てみたい</a><a href="{LINE}" class="btn-line" onclick="trackLineClick();">相談してみたい</a></div>
 <script>
 (function(){{var s=document.querySelector('.sticky-line');if(!s)return;
-var gate=document.querySelector('.shots')||document.querySelector('.ggrid');
+var gate=document.querySelector('.shots')||document.querySelector('.ggrid')||document.querySelector('.kgate');
 var t=[].slice.call(document.querySelectorAll('.cta-box,.end-cta,footer'));
 function upd(){{var past=!gate||gate.getBoundingClientRect().bottom<0;var vis=t.some(function(x){{var r=x.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;}});s.classList.toggle('pre',!past||vis);}}
 addEventListener('scroll',upd,{{passive:true}});addEventListener('resize',upd);upd();}})();
