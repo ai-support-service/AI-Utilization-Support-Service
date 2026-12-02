@@ -1,0 +1,192 @@
+# 業種ページ17本と一覧（/gyoushu/）を作る。使い方：python3 _tools/build_gyoushu.py <キャプチャのフォルダ>
+# キャプチャ：Drive「ai-lab｜業種ページ用キャプチャ」の 業種ID_1.png / 業種ID_2.png（Labが撮る）
+import sys, os, json, html, re
+from PIL import Image
+sys.path.insert(0, os.path.dirname(__file__))
+from gyoushu_data import G, KITS, KOBETSU
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = "https://ai-support-service.github.io/AI-Utilization-Support-Service/"
+LINE = "https://line.me/R/ti/p/@974udygc"
+CAP = sys.argv[1] if len(sys.argv) > 1 else None
+CSS = open(os.path.join(os.path.dirname(__file__), "page.css"), encoding="utf-8").read()
+
+def esc(s): return html.escape(s, quote=True)
+def plain(s): return re.sub(r"<[^>]+>", "", s)
+
+GA = """<!-- GA4 -->
+<script>
+  window.addEventListener('load',function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7K29K1LZTT';document.head.appendChild(s);};var done=false;var once=function(){if(done)return;done=true;go();};['scroll','touchstart','pointerdown','keydown'].forEach(function(e){window.addEventListener(e,once,{passive:true,once:true});});setTimeout(once,5000);});
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7K29K1LZTT', { 'send_page_view': true, 'cookie_flags': 'SameSite=None;Secure' });
+  function trackLineClick(){ gtag('event','click_line_consultation',{'event_category':'Engagement','event_label':'%s'}); }
+  function trackMoushikomi(){ gtag('event','click_moushikomi',{'event_category':'Lead','event_label':'%s'}); }
+</script>"""
+
+def head(title, desc, url, depth, label, extra_ld=""):
+    up = "../" * depth
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+{GA % (label, label)}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="{url}">
+<link rel="icon" type="image/png" sizes="48x48" href="{up}favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="{up}favicon-96.png">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+<meta property="og:image" content="{BASE}og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="AI活用支援サービス">
+<meta property="og:locale" content="ja_JP">
+{extra_ld}
+<link rel="preload" href="/AI-Utilization-Support-Service/fonts/mpr-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/AI-Utilization-Support-Service/fonts/mpr-400.woff2" as="font" type="font/woff2" crossorigin>
+{CSS}
+</head>
+<body>
+<header class="hdr">
+  <a class="hdr-brand" href="{up}"><img class="logo-img" src="{up}logo.svg" width="160" height="52" alt="AI活用支援サービス" style="height:44px;width:auto;display:block"></a>
+  <a href="{LINE}" class="btn-line sm" onclick="trackLineClick();">LINEで相談</a>
+</header>
+"""
+
+def foot(depth, apply_href):
+    up = "../" * depth
+    return f"""<footer><a href="{up}">トップ</a><a href="{up}gyoushu/">業種から探す</a><a href="{up}price/">料金</a><a href="{up}about/">運営者情報</a><a href="{up}shindan.html">30秒診断</a><a href="{up}tokushoho.html">特定商取引法に基づく表記</a><br>© 2026 AI活用支援サービス（兵庫県）</footer>
+<div class="sticky-line pre"><a href="{apply_href}" class="btn-apply" onclick="trackMoushikomi();">申し込む</a><a href="{LINE}" class="btn-line" onclick="trackLineClick();">💬 LINEで相談</a></div>
+<script>
+(function(){{var s=document.querySelector('.sticky-line');if(!s)return;if(!('IntersectionObserver' in window)){{s.classList.remove('pre');return;}}
+var t=[document.querySelector('.cta-box'),document.querySelector('.end-cta'),document.querySelector('footer')].filter(Boolean),v=new Set();
+var io=new IntersectionObserver(function(es){{es.forEach(function(e){{e.isIntersecting?v.add(e.target):v.delete(e.target);}});s.classList.toggle('pre',v.size>0);}});
+t.forEach(function(x){{io.observe(x);}});}})();
+</script>
+</body>
+</html>
+"""
+
+def images():
+    os.makedirs(os.path.join(ROOT, "gyoushu", "img"), exist_ok=True)
+    for g in G:
+        for n, box in (("1", (0, 0, 780, 960)), ("2", (0, 0, 780, 1100))):
+            src = os.path.join(CAP, f"{g['slug']}_{n}.png")
+            im = Image.open(src).convert("RGB").crop(box)
+            im.save(os.path.join(ROOT, "gyoushu", "img", f"{g['slug']}_{n}.webp"), "WEBP", quality=72, method=6)
+
+def page(g, i):
+    k = KITS[g["kit"]]; slug = g["slug"]; url = f"{BASE}gyoushu/{slug}/"
+    apply = f"../../moushikomi/?item={g['kit']}&gyoushu={slug}"
+    title = f"{g['name']}の手間を減らすLINEの仕組み｜兵庫・{k['name']}"
+    desc = f"兵庫県の{g['name']}向け。{plain(g['lead'])}{k['name']}は{k['price']}（税込・買い切り）。"
+    mins = g["mins"]; hrs = round(mins * 22 / 60, 1); yen = round(mins * 22 / 60 * 2000 / 100) * 100
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]}
+    bc_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "AI活用支援サービス", "item": BASE},
+        {"@type": "ListItem", "position": 2, "name": "業種から探す", "item": BASE + "gyoushu/"},
+        {"@type": "ListItem", "position": 3, "name": g["name"], "item": url}]}
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (bc_ld, faq_ld))
+    others = [x for x in G if x["slug"] != slug]
+    rel = [others[(i + j) % len(others)] for j in range(3)]
+    kit_link = ("../../" + k["url"]) if not k["url"].startswith("#") else "../../" + k["url"]
+    h = head(title, desc, url, 2, f"Gyoushu_{slug}", ld)
+    h += f"""<nav class="crumb" aria-label="パンくず"><a href="../../">トップ</a> ＞ <a href="../">業種から探す</a> ＞ {esc(g['name'])}</nav>
+<main>
+<article>
+  <div class="eyebrow">兵庫の{esc(g['name'])}向け</div>
+  <h1>{g['h1']}</h1>
+  <p class="lead">{esc(g['lead'])}</p>
+  <div class="cta-box">
+    <a href="{apply}" class="btn-apply lg" onclick="trackMoushikomi();">この形で申し込む</a>
+    <a href="{LINE}" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
+  </div>
+
+  <h2>こんな手間、ありませんか</h2>
+  <ul class="check">
+{''.join(f'    <li>{esc(p)}</li>' + chr(10) for p in g['pains'])}  </ul>
+
+  <h2>仕組みにすると、画面はこうなります</h2>
+  <div class="shots">
+    <figure><img src="../img/{slug}_1.webp" width="780" height="960" loading="lazy" alt="{esc(g['name'])}向け{esc(k['name'])}のスマホ画面の見本"><figcaption>まずはここから：{esc(k['name'])}</figcaption></figure>
+    <figure><img src="../img/{slug}_2.webp" width="780" height="1100" loading="lazy" alt="{esc(g['name'])}向けに画面を全部入れた場合のスマホ画面の見本"><figcaption>画面を全部入れる場合（個別の仕組み）</figcaption></figure>
+  </div>
+  <p class="shot-note">※見本の画面です。お店は架空で、数字は見本の数字です。</p>
+
+  <h2>1日の流れ</h2>
+  <ol class="steps">
+{''.join(f'    <li>{esc(f)}</li>' + chr(10) for f in g['flow'])}  </ol>
+
+  <h2>費用</h2>
+  <div class="kit">
+    <div class="kit-nm">まずはここから：{esc(k['name'])}</div>
+    <div class="kit-price">{esc(k['price'])}<small>（税込・買い切り）</small></div>
+    <div class="kit-note">月額0円｜保守は希望時のみ月3,000円｜<a href="{kit_link}">{esc(k['name'])}のくわしい中身</a></div>
+  </div>
+  <div class="kit sub">
+    <div class="kit-nm">画面を全部入れる場合：個別の仕組み</div>
+    <div class="kit-price sm">{esc(KOBETSU)}</div>
+  </div>
+  <p class="calc">試算：この手間が1日{mins}分あるとして、月22日で約{hrs}時間。時給2,000円で、月{yen:,}円分の手間です。</p>
+  <div class="note">この仕組みでやらないこと：{esc(g['not_'])}</div>
+
+  <h2>よくある質問</h2>
+  <div class="faq">
+{''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' + chr(10) for q, a in g['faq'])}  </div>
+
+  <h2>ほかの業種</h2>
+  <div class="related">
+{''.join(f'<a href="../{x["slug"]}/">{esc(x["name"])} →</a>' + chr(10) for x in rel)}<a href="../">すべての業種を見る →</a>
+  </div>
+  <div class="end-cta">
+    <h2>うちの場合はどうなる？</h2>
+    <p>選んでLINEで送るだけ。名前は聞きません。</p>
+    <a href="{apply}" class="btn-apply lg" onclick="trackMoushikomi();">この形で申し込む</a>
+  </div>
+</article>
+</main>
+"""
+    h += foot(2, apply)
+    d = os.path.join(ROOT, "gyoushu", slug); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(h)
+
+def index():
+    url = BASE + "gyoushu/"
+    title = "業種から探す｜兵庫の小さなお店・会社のLINEとAIの仕組み"
+    desc = "整体・工務店・設備屋・トリミング・貸別荘・整備など17業種の見本の画面。業種ごとの手間と、買い切りのキットの費用が分かります。"
+    cards = "".join(f"""  <a class="gcard" href="{g['slug']}/"><img src="img/{g['slug']}_1.webp" width="780" height="960" loading="lazy" alt="{esc(g['name'])}向けの見本の画面"><b>{esc(g['name'])}</b><span>{esc(g['short'])}</span></a>
+""" for g in G)
+    h = head(title, desc, url, 1, "Gyoushu_index")
+    h += f"""<nav class="crumb" aria-label="パンくず"><a href="../">トップ</a> ＞ 業種から探す</nav>
+<main>
+<article>
+  <h1>業種から探す</h1>
+  <p class="lead">業種ごとの見本の画面です。お店は架空で、数字は見本の数字です。</p>
+  <div class="ggrid">
+{cards}  </div>
+  <p class="lead" style="margin-top:20px">載っていない業種も作れます。</p>
+  <div class="cta-box">
+    <a href="../moushikomi/" class="btn-apply lg" onclick="trackMoushikomi();">申し込む</a>
+    <a href="{LINE}" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
+  </div>
+</article>
+</main>
+"""
+    h += foot(1, "../moushikomi/")
+    open(os.path.join(ROOT, "gyoushu", "index.html"), "w", encoding="utf-8").write(h)
+
+if __name__ == "__main__":
+    if CAP: images()
+    for i, g in enumerate(G): page(g, i)
+    index()
+    print("ok", len(G))

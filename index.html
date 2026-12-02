@@ -19,6 +19,9 @@
       'event_label': 'HP_to_LINE_Official'
     });
   }
+  function trackMoushikomi() {
+    gtag('event', 'click_moushikomi', { 'event_category': 'Lead', 'event_label': 'HP_to_Moushikomi' });
+  }
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -284,6 +287,29 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
 
 .sp{display:none;}
 /* スマホ下部の固定ボタン */
+
+.btn-apply{display:inline-flex;align-items:center;justify-content:center;background:var(--amber);color:var(--ink);border-radius:10px;font-weight:800;text-decoration:none;transition:all .2s;}
+.btn-apply:hover{background:#E07B17;}
+.btn-apply.lg{padding:16px 30px;font-size:16.5px;box-shadow:0 6px 20px rgba(242,140,40,.28);}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;}
+.strip{background:var(--cream);border-bottom:1px solid var(--border);}
+.strip.alt{background:var(--white);}
+.strip-in{max-width:1100px;margin:0 auto;padding:28px 40px;}
+.strip-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.strip-h h2{font-size:22px;font-weight:800;}
+.strip-h a{font-size:14px;font-weight:700;color:var(--ink2);}
+.strip-note{font-size:12.5px;color:var(--muted);margin:4px 0 12px;}
+.hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;}
+.gcard{flex:0 0 200px;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:8px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);}
+.gcard img{width:100%;height:auto;aspect-ratio:780/600;object-fit:cover;object-position:top;border-radius:10px;}
+.gcard b{font-size:15px;line-height:1.4;}
+.gcard span{font-size:12.5px;color:var(--muted);line-height:1.5;}
+.jcard{flex:0 0 200px;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:14px;}
+.j-ico{font-size:34px;line-height:1.2;}
+.jcard b{font-size:15px;line-height:1.4;}
+.jcard span{font-size:12.5px;color:var(--muted);line-height:1.5;flex:1;}
+.jcard small{font-size:11.5px;color:var(--ink2);font-weight:700;}
+.flow-mock{max-width:420px;margin:24px auto 0;}
 .sticky-line{display:none;}
 
 /* フェードイン */
@@ -333,6 +359,14 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
   .sticky-line.pre{transform:translateY(110%);}
   .sticky-line{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:200;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(34,48,90,.08);}
   .sticky-line .btn-line{width:100%;padding:14px;font-size:15.5px;}
+  .strip-in{padding:22px 16px;}
+  .gcard,.jcard{flex-basis:62%;}
+  .cta-row{flex-direction:column;}
+  .cta-row .btn-apply,.cta-row .btn-line{width:100%;}
+  .sticky-line{gap:8px;}
+  .sticky-line .btn-apply{flex:1;padding:14px;font-size:15.5px;}
+  .sticky-line .btn-line{flex:1;}
+
 }
 </style>
 </head>
@@ -343,6 +377,7 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
   <a class="hdr-brand" href="./"><img class="logo-img" src="logo.svg" width="160" height="52" alt="AI活用支援サービス" style="height:44px;width:auto;display:block"></a>
   <nav class="hdr-nav">
     <a class="nav-txt" href="price/">料金</a>
+    <a class="nav-txt" href="gyoushu/">業種から探す</a>
     <a class="nav-txt" href="#works">制作例</a>
     <a class="nav-txt" href="#faq">よくある質問</a>
     <a href="https://line.me/R/ti/p/@974udygc" class="btn-line sm" onclick="trackLineClick();">LINEで相談</a>
@@ -354,29 +389,64 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
   <div class="hero-l">
     <div class="hero-tag">兵庫県の小さなお店・会社向け</div>
     <h1><span class="q">「もう1人ほしい」。</span><br>雇う前に、<br class="sp"><em>AIで足りるかも。</em></h1>
-    <p class="hero-sub"><strong>予約・記帳・お客さん管理・問い合わせ対応。</strong><br>今のやり方のまま、手間だけ減らす仕組みを<strong>1万円から買い切り</strong>で作ります。</p>
-    <div class="chips" aria-label="対応している業種の例">
-      <span class="chip">ネイル</span><span class="chip">整体</span><span class="chip">美容室</span><span class="chip">飲食</span><span class="chip">工務店</span><span class="chip">釣り船</span><span class="chip">運送</span><span class="chip">個人事業主</span>
-    </div>
+    <p class="hero-sub">手間だけ減らす仕組みを、<strong>1万円から買い切り</strong>で。</p>
     <div class="cta-main">
-      <a href="https://line.me/R/ti/p/@974udygc" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
-      <div class="send-ex"><span>押すとそのまま送れます：</span><a class="send-chip" href="https://line.me/R/oaMessage/%40974udygc/?%E9%9B%BB%E8%A9%B1%E3%81%8C%E5%A4%9A%E3%81%8F%E3%81%A6%E6%89%8B%E3%81%8C%E6%AD%A2%E3%81%BE%E3%82%8B" onclick="trackLineClick();">電話が多くて手が止まる</a><a class="send-chip" href="https://line.me/R/oaMessage/%40974udygc/?%E4%BA%88%E7%B4%84%E3%81%AE%E3%82%84%E3%82%8A%E5%8F%96%E3%82%8A%E3%81%8C%E9%9D%A2%E5%80%92" onclick="trackLineClick();">予約のやり取りが面倒</a><a class="send-chip" href="https://line.me/R/oaMessage/%40974udygc/?%E3%83%AC%E3%82%B7%E3%83%BC%E3%83%88%E3%81%AE%E8%A8%98%E5%B8%B3%E3%81%8C%E3%81%9F%E3%81%BE%E3%82%8B" onclick="trackLineClick();">レシートの記帳がたまる</a></div>
-      <div class="cta-note">困りごとを一言送ると、似た実例と費用の目安がすぐ届きます。<br>追加すると、水曜朝に週1回の配信も届きます（不要ならいつでも止められます）。<br>迷ったら <a href="shindan.html">30秒の無料診断</a> から。</div>
+      <div class="cta-row">
+        <a href="moushikomi/" class="btn-apply lg" onclick="trackMoushikomi();">申し込む</a>
+        <a href="https://line.me/R/ti/p/@974udygc" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
+      </div>
+      <div class="cta-note">迷ったら <a href="shindan.html">30秒の無料診断</a> から。</div>
     </div>
   </div>
   <div class="hero-r" aria-label="サービスの概要">
-    <figure class="mock-phone" aria-label="LINE公式アカウントの自動返信の実際の画面例">
-      <div class="mp-screen">
-        <div class="mp-me">電話対応が大変</div>
-        <div class="mp-bot">「電話・問い合わせ」のお悩みですね。<br><br>📌 電話が鳴りやまなかった予約受付を、LINEで24時間受け付ける形に変えた実例があります。<br><br><b>💴 費用の目安</b>LINE受付キット：2万5千〜3万円（買い切り）<br>お渡しまで：2週間ほど</div>
-      </div>
-      <figcaption>LINEで一言送ると、こんな返信がすぐ届きます</figcaption>
-    </figure>
     <div class="facts">
     <div class="fact"><div class="fact-ico">💴</div><div><div class="fact-lbl">費用</div><div class="fact-val">1万円〜<span> 買い切り</span></div></div></div>
     <div class="fact"><div class="fact-ico">📅</div><div><div class="fact-lbl">お渡しまで</div><div class="fact-val">1〜2週間</div></div></div>
     <div class="fact"><div class="fact-ico">🔧</div><div><div class="fact-lbl">月額</div><div class="fact-val">0円<span> 保守は希望時のみ</span></div></div></div>
     <div class="fact"><div class="fact-ico">✅</div><div><div class="fact-lbl">お支払い</div><div class="fact-val">動作確認の後</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" id="gyoushu">
+  <div class="strip-in">
+    <div class="strip-h"><h2>あなたの業種の見本</h2><a href="gyoushu/">17業種すべて見る →</a></div>
+    <p class="strip-note">見本の画面です。お店は架空で、数字は見本の数字です。</p>
+    <div class="hscroll">
+<a class="gcard" href="gyoushu/seikotsu/"><img src="gyoushu/img/seikotsu_1.webp" width="780" height="960" loading="lazy" alt="整体・接骨院向けの見本の画面"><b>整体・接骨院</b><span>施術中の問い合わせを、LINEが受ける</span></a>
+<a class="gcard" href="gyoushu/koumuten/"><img src="gyoushu/img/koumuten_1.webp" width="780" height="960" loading="lazy" alt="工務店・リフォーム向けの見本の画面"><b>工務店・リフォーム</b><span>家ごとの工事の履歴を、1軒1枚に</span></a>
+<a class="gcard" href="gyoushu/setsubi/"><img src="gyoushu/img/setsubi_1.webp" width="780" height="960" loading="lazy" alt="電気・水道の設備屋向けの見本の画面"><b>電気・水道の設備屋</b><span>付けた機器と工事の履歴を、家ごとに</span></a>
+<a class="gcard" href="gyoushu/trimming/"><img src="gyoushu/img/trimming_1.webp" width="780" height="960" loading="lazy" alt="トリミング向けの見本の画面"><b>トリミング</b><span>犬ごとのカット履歴を、1匹1枚に</span></a>
+<a class="gcard" href="gyoushu/minshuku/"><img src="gyoushu/img/minshuku_1.webp" width="780" height="960" loading="lazy" alt="民宿・貸別荘向けの見本の画面"><b>民宿・貸別荘</b><span>滞在中の「困った」を、24時間LINEで</span></a>
+<a class="gcard" href="gyoushu/seibi/"><img src="gyoushu/img/seibi_1.webp" width="780" height="960" loading="lazy" alt="自動車整備・板金向けの見本の画面"><b>自動車整備・板金</b><span>車ごとの整備の履歴を、1台1枚に</span></a>
+<a class="gcard" href="gyoushu/shashin/"><img src="gyoushu/img/shashin_1.webp" width="780" height="960" loading="lazy" alt="写真館・出張撮影向けの見本の画面"><b>写真館・出張撮影</b><span>ご家族ごとの撮影の履歴を、1家族1枚に</span></a>
+<a class="gcard" href="gyoushu/hana/"><img src="gyoushu/img/hana_1.webp" width="780" height="960" loading="lazy" alt="花屋向けの見本の画面"><b>花屋</b><span>お客さんごとの注文の履歴を、1件1枚に</span></a>
+<a class="gcard" href="gyoushu/matsuge/"><img src="gyoushu/img/matsuge_1.webp" width="780" height="960" loading="lazy" alt="まつげ・エステ向けの見本の画面"><b>まつげ・エステ</b><span>お客さんごとの施術の履歴を、1人1枚に</span></a>
+<a class="gcard" href="gyoushu/juku/"><img src="gyoushu/img/juku_1.webp" width="780" height="960" loading="lazy" alt="塾・習い事教室向けの見本の画面"><b>塾・習い事教室</b><span>授業の予約と休みの連絡を、LINEで</span></a>
+<a class="gcard" href="gyoushu/salon/"><img src="gyoushu/img/salon_1.webp" width="780" height="960" loading="lazy" alt="美容室向けの見本の画面"><b>美容室</b><span>お知らせを、決まった日にLINEで</span></a>
+<a class="gcard" href="gyoushu/chintai/"><img src="gyoushu/img/chintai_1.webp" width="780" height="960" loading="lazy" alt="不動産・賃貸管理向けの見本の画面"><b>不動産・賃貸管理</b><span>入居者ごとの履歴を、1部屋1枚に</span></a>
+<a class="gcard" href="gyoushu/kaikei/"><img src="gyoushu/img/kaikei_1.webp" width="780" height="960" loading="lazy" alt="会計・士業の事務所向けの見本の画面"><b>会計・士業の事務所</b><span>顧問先の問い合わせを、24時間LINEで</span></a>
+<a class="gcard" href="gyoushu/inshoku/"><img src="gyoushu/img/inshoku_1.webp" width="780" height="960" loading="lazy" alt="飲食店向けの見本の画面"><b>飲食店</b><span>仕入れのレシートを、撮って送るだけ</span></a>
+<a class="gcard" href="gyoushu/chokuhan/"><img src="gyoushu/img/chokuhan_1.webp" width="780" height="960" loading="lazy" alt="農家・漁師の直販向けの見本の画面"><b>農家・漁師の直販</b><span>注文の問い合わせを、24時間LINEで</span></a>
+<a class="gcard" href="gyoushu/benriya/"><img src="gyoushu/img/benriya_1.webp" width="780" height="960" loading="lazy" alt="便利屋・家事代行向けの見本の画面"><b>便利屋・家事代行</b><span>依頼の問い合わせを、24時間LINEで</span></a>
+<a class="gcard" href="gyoushu/koujou/"><img src="gyoushu/img/koujou_1.webp" width="780" height="960" loading="lazy" alt="町工場向けの見本の画面"><b>町工場</b><span>取引先ごとの注文の履歴を、1社1枚に</span></a>
+    </div>
+  </div>
+</section>
+<section class="strip alt" id="jitsurei">
+  <div class="strip-in">
+    <div class="strip-h"><h2>実際に動いている仕組み</h2></div>
+    <p class="strip-note">お客さまのところで動いているものと、運営者が自分で毎日使っているものです。</p>
+    <div class="hscroll">
+<div class="jcard"><div class="j-ico" aria-hidden="true">🎣</div><b>遊漁船の予約</b><span>電話で受けていた予約を、LINEで24時間に。</span><small>お客さまの店で稼働</small></div>
+<div class="jcard"><div class="j-ico" aria-hidden="true">💅</div><b>ネイルサロンの予約管理</b><span>予約・お客さん・売上を1つの画面に。</span><small>お客さまの店で稼働</small></div>
+<div class="jcard"><div class="j-ico" aria-hidden="true">🧾</div><b>レシートの記帳</b><span>撮ってLINEで送るだけで、表に入って月の合計が出る。</span><small>自社で毎日利用</small></div>
+<div class="jcard"><div class="j-ico" aria-hidden="true">💬</div><b>LINEの一言相談</b><span>困りごとを送ると、似た実例と費用の目安がすぐ返る。</span><small>自社で毎日利用</small></div>
+<div class="jcard"><div class="j-ico" aria-hidden="true">📣</div><b>週1回の配信</b><span>ネタ探しから下書きまで自動。見て送るだけ。</span><small>自社で毎日利用</small></div>
+<div class="jcard"><div class="j-ico" aria-hidden="true">📰</div><b>毎朝の情報まとめ</b><span>ニュースを集めて、紙1枚にまとめて届く。</span><small>自社で毎日利用</small></div>
+<div class="jcard"><div class="j-ico" aria-hidden="true">📅</div><b>予約メールを予定表に</b><span>確認メールを読んで、予定表に自動で入れる。</span><small>自社で毎日利用</small></div>
+<div class="jcard"><div class="j-ico" aria-hidden="true">📄</div><b>紙の書類の取り込み</b><span>撮って取り込み、整理して残す。</span><small>自社で毎日利用</small></div>
+<div class="jcard"><div class="j-ico" aria-hidden="true">🔔</div><b>発売日・イベントのお知らせ</b><span>調べて、予定表とリマインダーに入れる。</span><small>自社で毎日利用</small></div>
     </div>
   </div>
 </section>
@@ -560,6 +630,15 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
       <div class="step"><div class="step-ttl">動作確認で完了</div><div class="step-d">月額はかかりません。保守が必要な時だけ月3,000円です。</div></div>
     </div>
   </div>
+  <div class="flow-mock">
+    <figure class="mock-phone" aria-label="LINE公式アカウントの自動返信の実際の画面例">
+      <div class="mp-screen">
+        <div class="mp-me">電話対応が大変</div>
+        <div class="mp-bot">「電話・問い合わせ」のお悩みですね。<br><br>📌 電話が鳴りやまなかった予約受付を、LINEで24時間受け付ける形に変えた実例があります。<br><br><b>💴 費用の目安</b>LINE受付キット：2万5千〜3万円（買い切り）<br>お渡しまで：2週間ほど</div>
+      </div>
+      <figcaption>LINEで一言送ると、こんな返信がすぐ届きます</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section class="sec" id="faq">
@@ -575,6 +654,7 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
       <details><summary>AIは何に使っているのですか？</summary><p>レシートの読み取り、配信文の下書き、問い合わせへの自動返信など、人がやらなくていい部分です。大事な所は人が確認できる形にしています。</p></details>
       <details><summary>作った仕組みやデータは誰のものですか？</summary><p>あなたのものです。あなたのGoogleアカウントとLINE公式アカウントの中に作るので、やめても、こちらと連絡が取れなくなっても止まりません。</p></details>
       <details><summary>LINE公式アカウントを持っていなくても大丈夫ですか？</summary><p>大丈夫です。開設から一緒に進めます。アカウントは無料で作れます。</p></details>
+      <details><summary>パスワードを預ける必要はありますか？</summary><p>ありません。仕組みは、あなたのGoogleとLINEの中に、あなた自身の操作で入れていただきます。手順はスマホ用にお作りします。</p></details>
       <details><summary>お渡しの後に不具合が出たら？</summary><p>お渡しは動作確認までが基本です。その後の不具合対応や、LINE・Googleの仕様変更への追従は保守（月3,000円・任意）で行います。保守に入っていない場合も、内容に応じたお見積りで修正できます。</p></details>
     </div>
     <div class="area fade-in"><b>対応エリア：</b>兵庫県全域（姫路・播磨・神戸・阪神 ほか）。ご希望があれば出張で設定をお手伝いします。オンラインとLINEでも進められるので、県外の方もご相談いただけます。</div>
@@ -599,7 +679,7 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
   <div class="foot-note">© 2026 AI活用支援サービス（兵庫県）</div>
 </footer>
 
-<div class="sticky-line pre"><a href="https://line.me/R/ti/p/@974udygc" class="btn-line" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a></div>
+<div class="sticky-line pre"><a href="moushikomi/" class="btn-apply" onclick="trackMoushikomi();">申し込む</a><a href="https://line.me/R/ti/p/@974udygc" class="btn-line" onclick="trackLineClick();">💬 LINEで相談</a></div>
 <script>
 (function(){var s=document.querySelector('.sticky-line');if(!s)return;if(!('IntersectionObserver' in window)){s.classList.remove('pre');return;}
 var t=[document.querySelector('.btn-line.lg, .cta-box .btn-line'),document.querySelector('.cta-sec, .end-cta'),document.querySelector('footer')].filter(Boolean),v=new Set(),first=true;
