@@ -291,7 +291,9 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
 .btn-apply{display:inline-flex;align-items:center;justify-content:center;background:var(--amber);color:var(--ink);border-radius:10px;font-weight:800;text-decoration:none;transition:all .2s;}
 .btn-apply:hover{background:#E07B17;}
 .btn-apply.lg{padding:16px 30px;font-size:16.5px;box-shadow:0 6px 20px rgba(242,140,40,.28);}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;}
+.cta-item{display:flex;flex-direction:column;gap:6px;min-width:240px;}
+.cta-item p{font-size:12.5px;color:var(--muted);text-align:center;margin:0;}
 .strip{background:var(--cream);border-bottom:1px solid var(--border);}
 .strip.alt{background:var(--white);}
 .strip-in{max-width:1100px;margin:0 auto;padding:28px 40px;}
@@ -452,11 +454,11 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
   <div class="strip-in">
     <div class="cta-main">
       <div class="cta-row">
-        <a href="moushikomi/" class="btn-apply lg" onclick="trackMoushikomi();">申し込む</a>
-        <a href="https://line.me/R/ti/p/@974udygc" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
+        <div class="cta-item"><a href="moushikomi/" class="btn-apply lg" onclick="trackMoushikomi();">見てみたい</a><p>画面2枚と金額がLINEに届く｜1分・名前なし</p></div>
+        <div class="cta-item"><a href="https://line.me/R/ti/p/@974udygc" class="btn-line lg" onclick="trackLineClick();">相談してみたい</a><p>困りごとを一言送るだけ｜すぐ自動で返事</p></div>
       </div>
       <p class="cta-facts">1万円〜の買い切り｜お渡しまで1〜2週間｜月額0円｜お支払いは動作確認の後</p>
-      <div class="cta-note">選んでLINEで送るだけ。名前は聞きません。迷ったら <a href="shindan.html">30秒の無料診断</a> から。</div>
+      <div class="cta-note">届いても、頼まなければそれで終わりです。迷ったら <a href="shindan.html">30秒の無料診断</a> から。</div>
     </div>
   </div>
 </section>
@@ -690,7 +692,7 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
   <div class="foot-note">© 2026 AI活用支援サービス（兵庫県）</div>
 </footer>
 
-<div class="sticky-line pre"><a href="moushikomi/" class="btn-apply" onclick="trackMoushikomi();">申し込む</a><a href="https://line.me/R/ti/p/@974udygc" class="btn-line" onclick="trackLineClick();">💬 LINEで相談</a></div>
+<div class="sticky-line pre"><a href="moushikomi/" class="btn-apply" onclick="trackMoushikomi();">見てみたい</a><a href="https://line.me/R/ti/p/@974udygc" class="btn-line" onclick="trackLineClick();">相談してみたい</a></div>
 <script>
 (function(){var s=document.querySelector('.sticky-line');if(!s)return;
 var gate=document.getElementById('jitsurei');

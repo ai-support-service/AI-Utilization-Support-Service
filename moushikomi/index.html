@@ -13,8 +13,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>お申込み｜AI活用支援サービス</title>
-<meta name="description" content="選んでLINEで送るだけのお申込みです。金額の目安と納期がすぐLINEに届きます。名前・電話・メールはお聞きしません。">
+<title>見てみる｜AI活用支援サービス</title>
+<meta name="description" content="選んでLINEで送ると、業種ごとの画面2枚と金額の目安がLINEに届きます。名前・電話・メールはお聞きしません。">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://ai-support-service.github.io/AI-Utilization-Support-Service/moushikomi/">
 <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
@@ -74,13 +74,13 @@ footer a{color:var(--muted);margin:0 8px;}
 <header class="hdr">
   <a href="../"><img src="../logo.svg" width="160" height="52" alt="AI活用支援サービス" style="height:44px;width:auto;display:block"></a>
 </header>
-<nav class="crumb" aria-label="パンくず"><a href="../">トップ</a> ＞ お申込み</nav>
+<nav class="crumb" aria-label="パンくず"><a href="../">トップ</a> ＞ 見てみる</nav>
 <main>
-  <h1>お申込み</h1>
-  <p class="lead">選んで、LINEで送るだけ。名前は聞きません。</p>
+  <h1>見てみる</h1>
+  <p class="lead">選んで送ると、画面2枚と金額がLINEに届きます。名前は聞きません。届いても、頼まなければそれで終わりです。</p>
 
   <div class="q" id="item-q" role="group" aria-labelledby="q0t">
-    <div class="q-ttl" id="q0t">頼みたいもの</div>
+    <div class="q-ttl" id="q0t">見たいもの</div>
     <div class="picked" id="picked" hidden><span id="picked-name"></span><button type="button" id="change">変える</button></div>
     <div class="opts" id="item">
       <label><input type="radio" name="item" value="yoyaku"><span>予約キット</span></label>
@@ -89,7 +89,6 @@ footer a{color:var(--muted);margin:0 8px;}
       <label><input type="radio" name="item" value="kicho"><span>記帳キット</span></label>
       <label><input type="radio" name="item" value="haishin"><span>配信キット</span></label>
       <label><input type="radio" name="item" value="kobetsu"><span>画面を全部（個別の仕組み）</span></label>
-      <label><input type="radio" name="item" value="soudan"><span>まず相談したい</span></label>
     </div>
   </div>
 
@@ -141,7 +140,7 @@ footer a{color:var(--muted);margin:0 8px;}
 <script>
 (function(){
   var LINE_ID='@974udygc';
-  var ITEMS={yoyaku:'予約キット',uketsuke:'LINE受付キット',daicho:'台帳キット',kicho:'記帳キット',haishin:'配信キット',kobetsu:'個別の仕組み',soudan:'まず相談'};
+  var ITEMS={yoyaku:'予約キット',uketsuke:'LINE受付キット',daicho:'台帳キット',kicho:'記帳キット',haishin:'配信キット',kobetsu:'個別の仕組み'};
   var GYO={seikotsu:['治療院・整体','整体・接骨院'],koumuten:['建築・設備・修理','工務店・リフォーム'],setsubi:['建築・設備・修理','電気・水道の設備屋'],trimming:['美容・サロン・ペット','トリミング'],minshuku:['宿・観光','民宿・貸別荘'],seibi:['建築・設備・修理','自動車整備・板金'],shashin:['その他','写真館・出張撮影'],hana:['お店（飲食・小売・花）','花屋'],matsuge:['美容・サロン・ペット','まつげ・エステ'],juku:['教室・習い事','塾・習い事教室'],salon:['美容・サロン・ペット','美容室'],chintai:['事務所（士業・不動産など）','不動産・賃貸管理'],kaikei:['事務所（士業・不動産など）','会計・士業の事務所'],inshoku:['お店（飲食・小売・花）','飲食店'],chokuhan:['農業・漁業・ものづくり','農家・漁師の直販'],benriya:['建築・設備・修理','便利屋・家事代行'],koujou:['農業・漁業・ものづくり','町工場']};
   function $(id){return document.getElementById(id);}
   function val(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:'';}
@@ -157,7 +156,7 @@ footer a{color:var(--muted);margin:0 8px;}
     $('need').hidden=!!ok;
     if(!ok){b.setAttribute('aria-disabled','true');b.href='#';return;}
     var h=$('hitokoto').value.replace(/\s+/g,' ').trim();
-    var msg='【申込】\n商品：'+ITEMS[item]+'\n業種：'+g+'\n人数：'+n+'\nLINE公式：'+oa+(h?'\nひとこと：'+h:'');
+    var msg='【見てみたい】\n商品：'+ITEMS[item]+'\n業種：'+g+'\n人数：'+n+'\nLINE公式：'+oa+(h?'\nひとこと：'+h:'');
     b.setAttribute('aria-disabled','false');
     b.href='https://line.me/R/oaMessage/'+encodeURIComponent(LINE_ID)+'/?'+encodeURIComponent(msg);
     b.dataset.item=item;

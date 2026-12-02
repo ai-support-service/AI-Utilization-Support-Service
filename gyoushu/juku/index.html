@@ -124,6 +124,13 @@ footer a{color:var(--muted);margin:0 8px;}
 .sp-only{display:none;}
 .kit.sub{border-width:1px;border-style:dashed;padding:14px 20px;}
 .kit-price.sm{font-size:18px;}
+.cta-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;}
+.cta-item{display:flex;flex-direction:column;gap:6px;}
+.cta-item .btn-apply,.cta-item .btn-line{width:100%;}
+.cta-item p{font-size:12.5px;color:var(--muted);text-align:center;margin:0;}
+.end-cta .cta-item p{color:rgba(255,255,255,.8);}
+.cta-after{font-size:12.5px;color:var(--muted);margin:4px 0 0;}
+.end-cta .cta-after{color:rgba(255,255,255,.8);}
 .calc{font-size:13px;color:var(--muted);margin-top:8px;}
 .ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px;}
 .gcard{display:flex;flex-direction:column;gap:4px;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:8px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);}
@@ -133,6 +140,7 @@ footer a{color:var(--muted);margin:0 8px;}
 @media(max-width:768px){
   .cta-box{flex-direction:column;align-items:stretch;}
   .btn-apply.lg{width:100%;}
+  .cta-pair{grid-template-columns:1fr;}
   .ggrid{grid-template-columns:1fr 1fr;}
   .sp-only{display:inline;}
   .shots{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:12px;padding-bottom:6px;}
@@ -187,8 +195,11 @@ footer a{color:var(--muted);margin:0 8px;}
   <p class="calc">試算：この手間が1日20分あるとして、月22日で約7.3時間。時給2,000円で、月14,700円分の手間です。</p>
   <div class="note">この仕組みでやらないこと：月謝の引き落としや成績の管理はしません。</div>
   <div class="cta-box">
-    <a href="../../moushikomi/?item=yoyaku&gyoushu=juku" class="btn-apply lg" onclick="trackMoushikomi();">この形で申し込む</a>
-    <a href="https://line.me/R/ti/p/@974udygc" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
+    <div class="cta-pair">
+    <div class="cta-item"><a href="../../moushikomi/?item=yoyaku&gyoushu=juku" class="btn-apply lg" onclick="trackMoushikomi();">見てみたい</a><p>画面2枚と金額がLINEに届く｜1分・名前なし</p></div>
+    <div class="cta-item"><a href="https://line.me/R/ti/p/@974udygc" class="btn-line lg" onclick="trackLineClick();">相談してみたい</a><p>困りごとを一言送るだけ｜すぐ自動で返事</p></div>
+  </div>
+  <p class="cta-after">届いても、頼まなければそれで終わりです。</p>
   </div>
 
   <h2>よくある質問</h2>
@@ -207,13 +218,16 @@ footer a{color:var(--muted);margin:0 8px;}
   </div>
   <div class="end-cta">
     <h2>うちの場合はどうなる？</h2>
-    <p>選んでLINEで送るだけ。名前は聞きません。</p>
-    <a href="../../moushikomi/?item=yoyaku&gyoushu=juku" class="btn-apply lg" onclick="trackMoushikomi();">この形で申し込む</a>
+    <div class="cta-pair">
+    <div class="cta-item"><a href="../../moushikomi/?item=yoyaku&gyoushu=juku" class="btn-apply lg" onclick="trackMoushikomi();">見てみたい</a><p>画面2枚と金額がLINEに届く｜1分・名前なし</p></div>
+    <div class="cta-item"><a href="https://line.me/R/ti/p/@974udygc" class="btn-line lg" onclick="trackLineClick();">相談してみたい</a><p>困りごとを一言送るだけ｜すぐ自動で返事</p></div>
+  </div>
+  <p class="cta-after">届いても、頼まなければそれで終わりです。</p>
   </div>
 </article>
 </main>
 <footer><a href="../../">トップ</a><a href="../../gyoushu/">業種から探す</a><a href="../../price/">料金</a><a href="../../about/">運営者情報</a><a href="../../shindan.html">30秒診断</a><a href="../../tokushoho.html">特定商取引法に基づく表記</a><br>© 2026 AI活用支援サービス（兵庫県）</footer>
-<div class="sticky-line pre"><a href="../../moushikomi/?item=yoyaku&gyoushu=juku" class="btn-apply" onclick="trackMoushikomi();">申し込む</a><a href="https://line.me/R/ti/p/@974udygc" class="btn-line" onclick="trackLineClick();">💬 LINEで相談</a></div>
+<div class="sticky-line pre"><a href="../../moushikomi/?item=yoyaku&gyoushu=juku" class="btn-apply" onclick="trackMoushikomi();">見てみたい</a><a href="https://line.me/R/ti/p/@974udygc" class="btn-line" onclick="trackLineClick();">相談してみたい</a></div>
 <script>
 (function(){var s=document.querySelector('.sticky-line');if(!s)return;
 var gate=document.querySelector('.shots')||document.querySelector('.ggrid');

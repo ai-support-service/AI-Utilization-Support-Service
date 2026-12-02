@@ -65,7 +65,7 @@ def head(title, desc, url, depth, label, extra_ld=""):
 def foot(depth, apply_href):
     up = "../" * depth
     return f"""<footer><a href="{up}">トップ</a><a href="{up}gyoushu/">業種から探す</a><a href="{up}price/">料金</a><a href="{up}about/">運営者情報</a><a href="{up}shindan.html">30秒診断</a><a href="{up}tokushoho.html">特定商取引法に基づく表記</a><br>© 2026 AI活用支援サービス（兵庫県）</footer>
-<div class="sticky-line pre"><a href="{apply_href}" class="btn-apply" onclick="trackMoushikomi();">申し込む</a><a href="{LINE}" class="btn-line" onclick="trackLineClick();">💬 LINEで相談</a></div>
+<div class="sticky-line pre"><a href="{apply_href}" class="btn-apply" onclick="trackMoushikomi();">見てみたい</a><a href="{LINE}" class="btn-line" onclick="trackLineClick();">相談してみたい</a></div>
 <script>
 (function(){{var s=document.querySelector('.sticky-line');if(!s)return;
 var gate=document.querySelector('.shots')||document.querySelector('.ggrid');
@@ -84,6 +84,7 @@ def images():
             src = os.path.join(CAP, f"{g['slug']}_{n}.png")
             im = Image.open(src).convert("RGB").crop(box)
             im.save(os.path.join(ROOT, "gyoushu", "img", f"{g['slug']}_{n}.webp"), "WEBP", quality=72, method=6)
+            im.save(os.path.join(ROOT, "gyoushu", "img", f"{g['slug']}_{n}.jpg"), "JPEG", quality=80, optimize=True, progressive=True)   # LINEで送る用（LINEは webp を受けない）
 
 def page(g, i):
     k = KITS[g["kit"]]; slug = g["slug"]; url = f"{BASE}gyoushu/{slug}/"
@@ -135,8 +136,11 @@ def page(g, i):
   <p class="calc">試算：この手間が1日{mins}分あるとして、月22日で約{hrs}時間。時給2,000円で、月{yen:,}円分の手間です。</p>
   <div class="note">この仕組みでやらないこと：{esc(g['not_'])}</div>
   <div class="cta-box">
-    <a href="{apply}" class="btn-apply lg" onclick="trackMoushikomi();">この形で申し込む</a>
-    <a href="{LINE}" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
+    <div class="cta-pair">
+    <div class="cta-item"><a href="{apply}" class="btn-apply lg" onclick="trackMoushikomi();">見てみたい</a><p>画面2枚と金額がLINEに届く｜1分・名前なし</p></div>
+    <div class="cta-item"><a href="{LINE}" class="btn-line lg" onclick="trackLineClick();">相談してみたい</a><p>困りごとを一言送るだけ｜すぐ自動で返事</p></div>
+  </div>
+  <p class="cta-after">届いても、頼まなければそれで終わりです。</p>
   </div>
 
   <h2>よくある質問</h2>
@@ -149,8 +153,11 @@ def page(g, i):
   </div>
   <div class="end-cta">
     <h2>うちの場合はどうなる？</h2>
-    <p>選んでLINEで送るだけ。名前は聞きません。</p>
-    <a href="{apply}" class="btn-apply lg" onclick="trackMoushikomi();">この形で申し込む</a>
+    <div class="cta-pair">
+    <div class="cta-item"><a href="{apply}" class="btn-apply lg" onclick="trackMoushikomi();">見てみたい</a><p>画面2枚と金額がLINEに届く｜1分・名前なし</p></div>
+    <div class="cta-item"><a href="{LINE}" class="btn-line lg" onclick="trackLineClick();">相談してみたい</a><p>困りごとを一言送るだけ｜すぐ自動で返事</p></div>
+  </div>
+  <p class="cta-after">届いても、頼まなければそれで終わりです。</p>
   </div>
 </article>
 </main>
@@ -175,8 +182,11 @@ def index():
 {cards}  </div>
   <p class="lead" style="margin-top:20px">載っていない業種も作れます。</p>
   <div class="cta-box">
-    <a href="../moushikomi/" class="btn-apply lg" onclick="trackMoushikomi();">申し込む</a>
-    <a href="{LINE}" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
+    <div class="cta-pair">
+    <div class="cta-item"><a href="../moushikomi/" class="btn-apply lg" onclick="trackMoushikomi();">見てみたい</a><p>画面2枚と金額がLINEに届く｜1分・名前なし</p></div>
+    <div class="cta-item"><a href="{LINE}" class="btn-line lg" onclick="trackLineClick();">相談してみたい</a><p>困りごとを一言送るだけ｜すぐ自動で返事</p></div>
+  </div>
+  <p class="cta-after">届いても、頼まなければそれで終わりです。</p>
   </div>
 </article>
 </main>
