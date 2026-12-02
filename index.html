@@ -310,6 +310,9 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
 .jcard span{font-size:12.5px;color:var(--muted);line-height:1.5;flex:1;}
 .jcard small{font-size:11.5px;color:var(--ink2);font-weight:700;}
 .flow-mock{max-width:420px;margin:24px auto 0;}
+.hero-next{display:inline-block;margin-top:8px;font-size:14.5px;font-weight:800;color:var(--ink2);}
+.cta-strip{background:var(--cream);}
+.cta-facts{font-size:13.5px;font-weight:700;color:var(--ink2);margin:0 0 12px;}
 .sticky-line{display:none;}
 
 /* フェードイン */
@@ -363,6 +366,7 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
   .gcard,.jcard{flex-basis:62%;}
   .cta-row{flex-direction:column;}
   .cta-row .btn-apply,.cta-row .btn-line{width:100%;}
+  .hero-r{display:none;}
   .sticky-line{gap:8px;}
   .sticky-line .btn-apply{flex:1;padding:14px;font-size:15.5px;}
   .sticky-line .btn-line{flex:1;}
@@ -390,13 +394,7 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
     <div class="hero-tag">兵庫県の小さなお店・会社向け</div>
     <h1><span class="q">「もう1人ほしい」。</span><br>雇う前に、<br class="sp"><em>AIで足りるかも。</em></h1>
     <p class="hero-sub">手間だけ減らす仕組みを、<strong>1万円から買い切り</strong>で。</p>
-    <div class="cta-main">
-      <div class="cta-row">
-        <a href="moushikomi/" class="btn-apply lg" onclick="trackMoushikomi();">申し込む</a>
-        <a href="https://line.me/R/ti/p/@974udygc" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
-      </div>
-      <div class="cta-note">迷ったら <a href="shindan.html">30秒の無料診断</a> から。</div>
-    </div>
+    <a class="hero-next" href="#gyoushu">↓ まずは、業種ごとの画面を見てください</a>
   </div>
   <div class="hero-r" aria-label="サービスの概要">
     <div class="facts">
@@ -450,6 +448,19 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
     </div>
   </div>
 </section>
+<section class="strip cta-strip">
+  <div class="strip-in">
+    <div class="cta-main">
+      <div class="cta-row">
+        <a href="moushikomi/" class="btn-apply lg" onclick="trackMoushikomi();">申し込む</a>
+        <a href="https://line.me/R/ti/p/@974udygc" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
+      </div>
+      <p class="cta-facts">1万円〜の買い切り｜お渡しまで1〜2週間｜月額0円｜お支払いは動作確認の後</p>
+      <div class="cta-note">選んでLINEで送るだけ。名前は聞きません。迷ったら <a href="shindan.html">30秒の無料診断</a> から。</div>
+    </div>
+  </div>
+</section>
+
 
 <div class="trust">
   <div class="trust-in">
@@ -681,10 +692,11 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
 
 <div class="sticky-line pre"><a href="moushikomi/" class="btn-apply" onclick="trackMoushikomi();">申し込む</a><a href="https://line.me/R/ti/p/@974udygc" class="btn-line" onclick="trackLineClick();">💬 LINEで相談</a></div>
 <script>
-(function(){var s=document.querySelector('.sticky-line');if(!s)return;if(!('IntersectionObserver' in window)){s.classList.remove('pre');return;}
-var t=[document.querySelector('.btn-line.lg, .cta-box .btn-line'),document.querySelector('.cta-sec, .end-cta'),document.querySelector('footer')].filter(Boolean),v=new Set(),first=true;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?v.add(e.target):v.delete(e.target);});s.classList.toggle('pre',v.size>0);});
-t.forEach(function(x){io.observe(x);});})();
+(function(){var s=document.querySelector('.sticky-line');if(!s)return;
+var gate=document.getElementById('jitsurei');
+var t=[].slice.call(document.querySelectorAll('.cta-strip,.cta-sec,footer'));
+function upd(){var past=!gate||gate.getBoundingClientRect().bottom<0;var vis=t.some(function(x){var r=x.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;});s.classList.toggle('pre',!past||vis);}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
 </script>
 
 <script>

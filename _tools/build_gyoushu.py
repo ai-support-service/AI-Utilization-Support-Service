@@ -67,10 +67,11 @@ def foot(depth, apply_href):
     return f"""<footer><a href="{up}">トップ</a><a href="{up}gyoushu/">業種から探す</a><a href="{up}price/">料金</a><a href="{up}about/">運営者情報</a><a href="{up}shindan.html">30秒診断</a><a href="{up}tokushoho.html">特定商取引法に基づく表記</a><br>© 2026 AI活用支援サービス（兵庫県）</footer>
 <div class="sticky-line pre"><a href="{apply_href}" class="btn-apply" onclick="trackMoushikomi();">申し込む</a><a href="{LINE}" class="btn-line" onclick="trackLineClick();">💬 LINEで相談</a></div>
 <script>
-(function(){{var s=document.querySelector('.sticky-line');if(!s)return;if(!('IntersectionObserver' in window)){{s.classList.remove('pre');return;}}
-var t=[document.querySelector('.cta-box'),document.querySelector('.end-cta'),document.querySelector('footer')].filter(Boolean),v=new Set();
-var io=new IntersectionObserver(function(es){{es.forEach(function(e){{e.isIntersecting?v.add(e.target):v.delete(e.target);}});s.classList.toggle('pre',v.size>0);}});
-t.forEach(function(x){{io.observe(x);}});}})();
+(function(){{var s=document.querySelector('.sticky-line');if(!s)return;
+var gate=document.querySelector('.shots')||document.querySelector('.ggrid');
+var t=[].slice.call(document.querySelectorAll('.cta-box,.end-cta,footer'));
+function upd(){{var past=!gate||gate.getBoundingClientRect().bottom<0;var vis=t.some(function(x){{var r=x.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;}});s.classList.toggle('pre',!past||vis);}}
+addEventListener('scroll',upd,{{passive:true}});addEventListener('resize',upd);upd();}})();
 </script>
 </body>
 </html>
@@ -107,21 +108,15 @@ def page(g, i):
   <div class="eyebrow">兵庫の{esc(g['name'])}向け</div>
   <h1>{g['h1']}</h1>
   <p class="lead">{esc(g['lead'])}</p>
-  <div class="cta-box">
-    <a href="{apply}" class="btn-apply lg" onclick="trackMoushikomi();">この形で申し込む</a>
-    <a href="{LINE}" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
+  <div class="shots">
+    <figure><img src="../img/{slug}_1.webp" width="780" height="960" alt="{esc(g['name'])}向け{esc(k['name'])}のスマホ画面の見本"><figcaption>まずはここから：{esc(k['name'])}</figcaption></figure>
+    <figure><img src="../img/{slug}_2.webp" width="780" height="1100" alt="{esc(g['name'])}向けに画面を全部入れた場合のスマホ画面の見本"><figcaption>画面を全部入れる場合（個別の仕組み）</figcaption></figure>
   </div>
+  <p class="shot-note">※見本の画面です。お店は架空で、数字は見本の数字です。<span class="sp-only">横にめくると2枚目があります。</span></p>
 
   <h2>こんな手間、ありませんか</h2>
   <ul class="check">
 {''.join(f'    <li>{esc(p)}</li>' + chr(10) for p in g['pains'])}  </ul>
-
-  <h2>仕組みにすると、画面はこうなります</h2>
-  <div class="shots">
-    <figure><img src="../img/{slug}_1.webp" width="780" height="960" loading="lazy" alt="{esc(g['name'])}向け{esc(k['name'])}のスマホ画面の見本"><figcaption>まずはここから：{esc(k['name'])}</figcaption></figure>
-    <figure><img src="../img/{slug}_2.webp" width="780" height="1100" loading="lazy" alt="{esc(g['name'])}向けに画面を全部入れた場合のスマホ画面の見本"><figcaption>画面を全部入れる場合（個別の仕組み）</figcaption></figure>
-  </div>
-  <p class="shot-note">※見本の画面です。お店は架空で、数字は見本の数字です。</p>
 
   <h2>1日の流れ</h2>
   <ol class="steps">
@@ -139,6 +134,10 @@ def page(g, i):
   </div>
   <p class="calc">試算：この手間が1日{mins}分あるとして、月22日で約{hrs}時間。時給2,000円で、月{yen:,}円分の手間です。</p>
   <div class="note">この仕組みでやらないこと：{esc(g['not_'])}</div>
+  <div class="cta-box">
+    <a href="{apply}" class="btn-apply lg" onclick="trackMoushikomi();">この形で申し込む</a>
+    <a href="{LINE}" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
+  </div>
 
   <h2>よくある質問</h2>
   <div class="faq">

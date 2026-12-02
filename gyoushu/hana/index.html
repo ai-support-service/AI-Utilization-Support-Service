@@ -115,12 +115,13 @@ footer a{color:var(--muted);margin:0 8px;}
 .btn-apply{display:inline-flex;align-items:center;justify-content:center;background:var(--amber);color:var(--ink);border-radius:10px;font-weight:800;text-decoration:none;transition:all .2s;}
 .btn-apply:hover{background:#E07B17;}
 .btn-apply.lg{padding:16px 30px;font-size:16.5px;box-shadow:0 6px 20px rgba(242,140,40,.28);}
-.cta-box{flex-direction:row;flex-wrap:wrap;align-items:center;border-color:var(--amber);}
+.cta-box{flex-direction:row;flex-wrap:wrap;align-items:center;border-color:var(--amber);margin-top:20px;}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 6px;}
 .shots figure{margin:0;}
 .shots img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--border);}
 .shots figcaption{font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:6px;text-align:center;}
 .shot-note{font-size:12px;color:var(--muted);}
+.sp-only{display:none;}
 .kit.sub{border-width:1px;border-style:dashed;padding:14px 20px;}
 .kit-price.sm{font-size:18px;}
 .calc{font-size:13px;color:var(--muted);margin-top:8px;}
@@ -133,7 +134,8 @@ footer a{color:var(--muted);margin:0 8px;}
   .cta-box{flex-direction:column;align-items:stretch;}
   .btn-apply.lg{width:100%;}
   .ggrid{grid-template-columns:1fr 1fr;}
-  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;}
+  .sp-only{display:inline;}
+  .shots{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:12px;padding-bottom:6px;}
   .shots figure{flex:0 0 80%;scroll-snap-align:start;}
   .sticky-line{gap:8px;}
   .sticky-line .btn-apply{flex:1;padding:14px;font-size:15px;}
@@ -152,10 +154,11 @@ footer a{color:var(--muted);margin:0 8px;}
   <div class="eyebrow">兵庫の花屋向け</div>
   <h1>「去年と同じので」に、<wbr>すぐ応えられる</h1>
   <p class="lead">お客さんごとの注文の履歴を1件1枚に。しばらく注文のないお客さんと、売上の集計も出ます。</p>
-  <div class="cta-box">
-    <a href="../../moushikomi/?item=daicho&gyoushu=hana" class="btn-apply lg" onclick="trackMoushikomi();">この形で申し込む</a>
-    <a href="https://line.me/R/ti/p/@974udygc" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
+  <div class="shots">
+    <figure><img src="../img/hana_1.webp" width="780" height="960" alt="花屋向け台帳キットのスマホ画面の見本"><figcaption>まずはここから：台帳キット</figcaption></figure>
+    <figure><img src="../img/hana_2.webp" width="780" height="1100" alt="花屋向けに画面を全部入れた場合のスマホ画面の見本"><figcaption>画面を全部入れる場合（個別の仕組み）</figcaption></figure>
   </div>
+  <p class="shot-note">※見本の画面です。お店は架空で、数字は見本の数字です。<span class="sp-only">横にめくると2枚目があります。</span></p>
 
   <h2>こんな手間、ありませんか</h2>
   <ul class="check">
@@ -163,13 +166,6 @@ footer a{color:var(--muted);margin:0 8px;}
     <li>法人のお客さんの注文の傾向が見えない</li>
     <li>売上の集計を、閉店後に手でしている</li>
   </ul>
-
-  <h2>仕組みにすると、画面はこうなります</h2>
-  <div class="shots">
-    <figure><img src="../img/hana_1.webp" width="780" height="960" loading="lazy" alt="花屋向け台帳キットのスマホ画面の見本"><figcaption>まずはここから：台帳キット</figcaption></figure>
-    <figure><img src="../img/hana_2.webp" width="780" height="1100" loading="lazy" alt="花屋向けに画面を全部入れた場合のスマホ画面の見本"><figcaption>画面を全部入れる場合（個別の仕組み）</figcaption></figure>
-  </div>
-  <p class="shot-note">※見本の画面です。お店は架空で、数字は見本の数字です。</p>
 
   <h2>1日の流れ</h2>
   <ol class="steps">
@@ -190,6 +186,10 @@ footer a{color:var(--muted);margin:0 8px;}
   </div>
   <p class="calc">試算：この手間が1日15分あるとして、月22日で約5.5時間。時給2,000円で、月11,000円分の手間です。</p>
   <div class="note">この仕組みでやらないこと：請求書の作成と、税の判断はしません（税は税理士の領域です）。</div>
+  <div class="cta-box">
+    <a href="../../moushikomi/?item=daicho&gyoushu=hana" class="btn-apply lg" onclick="trackMoushikomi();">この形で申し込む</a>
+    <a href="https://line.me/R/ti/p/@974udygc" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
+  </div>
 
   <h2>よくある質問</h2>
   <div class="faq">
@@ -215,10 +215,11 @@ footer a{color:var(--muted);margin:0 8px;}
 <footer><a href="../../">トップ</a><a href="../../gyoushu/">業種から探す</a><a href="../../price/">料金</a><a href="../../about/">運営者情報</a><a href="../../shindan.html">30秒診断</a><a href="../../tokushoho.html">特定商取引法に基づく表記</a><br>© 2026 AI活用支援サービス（兵庫県）</footer>
 <div class="sticky-line pre"><a href="../../moushikomi/?item=daicho&gyoushu=hana" class="btn-apply" onclick="trackMoushikomi();">申し込む</a><a href="https://line.me/R/ti/p/@974udygc" class="btn-line" onclick="trackLineClick();">💬 LINEで相談</a></div>
 <script>
-(function(){var s=document.querySelector('.sticky-line');if(!s)return;if(!('IntersectionObserver' in window)){s.classList.remove('pre');return;}
-var t=[document.querySelector('.cta-box'),document.querySelector('.end-cta'),document.querySelector('footer')].filter(Boolean),v=new Set();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?v.add(e.target):v.delete(e.target);});s.classList.toggle('pre',v.size>0);});
-t.forEach(function(x){io.observe(x);});})();
+(function(){var s=document.querySelector('.sticky-line');if(!s)return;
+var gate=document.querySelector('.shots')||document.querySelector('.ggrid');
+var t=[].slice.call(document.querySelectorAll('.cta-box,.end-cta,footer'));
+function upd(){var past=!gate||gate.getBoundingClientRect().bottom<0;var vis=t.some(function(x){var r=x.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;});s.classList.toggle('pre',!past||vis);}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
