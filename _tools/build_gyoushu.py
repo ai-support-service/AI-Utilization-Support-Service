@@ -86,6 +86,16 @@ def images():
             im.save(os.path.join(ROOT, "gyoushu", "img", f"{g['slug']}_{n}.webp"), "WEBP", quality=72, method=6)
             im.save(os.path.join(ROOT, "gyoushu", "img", f"{g['slug']}_{n}.jpg"), "JPEG", quality=80, optimize=True, progressive=True)   # LINEで送る用（LINEは webp を受けない）
 
+def thumbs():
+    # 一覧とトップのカード用の小さい画像（480×591）。_1.webp から作るので、キャプチャが無くても作り直せる
+    for g in G:
+        im = Image.open(os.path.join(ROOT, "gyoushu", "img", f"{g['slug']}_1.webp")).convert("RGB")
+        im.resize((480, 591), Image.LANCZOS).save(os.path.join(ROOT, "gyoushu", "img", f"{g['slug']}_t.webp"), "WEBP", quality=78, method=6)
+
+def price_range(price):
+    n = [int(x.replace(",", "")) for x in re.findall(r"[\d,]+", price)]
+    return min(n), max(n)
+
 def page(g, i):
     k = KITS[g["kit"]]; slug = g["slug"]; url = f"{BASE}gyoushu/{slug}/"
     apply = f"../../moushikomi/?item={g['kit']}&gyoushu={slug}"
@@ -98,7 +108,15 @@ def page(g, i):
         {"@type": "ListItem", "position": 1, "name": "AI活用支援サービス", "item": BASE},
         {"@type": "ListItem", "position": 2, "name": "業種から探す", "item": BASE + "gyoushu/"},
         {"@type": "ListItem", "position": 3, "name": g["name"], "item": url}]}
-    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (bc_ld, faq_ld))
+    lo, hi = price_range(k["price"])
+    sv_ld = {"@context": "https://schema.org", "@type": "Service", "name": f"{g['name']}向け {k['name']}",
+        "serviceType": k["name"], "description": plain(g["lead"]), "url": url,
+        "image": f"{BASE}gyoushu/img/{slug}_1.jpg",
+        "areaServed": {"@type": "AdministrativeArea", "name": "兵庫県"},
+        "audience": {"@type": "BusinessAudience", "audienceType": g["name"]},
+        "provider": {"@type": "ProfessionalService", "name": "AI活用支援サービス", "url": BASE},
+        "offers": {"@type": "AggregateOffer", "priceCurrency": "JPY", "lowPrice": lo, "highPrice": hi}}
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (bc_ld, sv_ld, faq_ld))
     others = [x for x in G if x["slug"] != slug]
     rel = [others[(i + j) % len(others)] for j in range(3)]
     kit_link = ("../../" + k["url"]) if not k["url"].startswith("#") else "../../" + k["url"]
@@ -170,9 +188,16 @@ def index():
     url = BASE + "gyoushu/"
     title = "業種から探す｜兵庫の小さなお店・会社のLINEとAIの仕組み"
     desc = "整体・工務店・設備屋・トリミング・貸別荘・整備など17業種の見本の画面。業種ごとの手間と、買い切りのキットの費用が分かります。"
-    cards = "".join(f"""  <a class="gcard" href="{g['slug']}/"><img src="img/{g['slug']}_1.webp" width="780" height="960" loading="lazy" alt="{esc(g['name'])}向けの見本の画面"><b>{esc(g['name'])}</b><span>{esc(g['short'])}</span></a>
+    cards = "".join(f"""  <a class="gcard" href="{g['slug']}/"><img src="img/{g['slug']}_t.webp" width="480" height="591" loading="lazy" alt="{esc(g['name'])}向けの見本の画面"><b>{esc(g['name'])}</b><span>{esc(g['short'])}</span></a>
 """ for g in G)
-    h = head(title, desc, url, 1, "Gyoushu_index")
+    ld_bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "AI活用支援サービス", "item": BASE},
+        {"@type": "ListItem", "position": 2, "name": "業種から探す", "item": url}]}
+    ld_list = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "業種から探す", "url": url, "description": desc,
+        "mainEntity": {"@type": "ItemList", "numberOfItems": len(G), "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": g["name"], "url": f"{url}{g['slug']}/"} for i, g in enumerate(G)]}}
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld_bc, ld_list))
+    h = head(title, desc, url, 1, "Gyoushu_index", ld)
     h += f"""<nav class="crumb" aria-label="パンくず"><a href="../">トップ</a> ＞ 業種から探す</nav>
 <main>
 <article>
@@ -196,6 +221,7 @@ def index():
 
 if __name__ == "__main__":
     if CAP: images()
+    thumbs()
     for i, g in enumerate(G): page(g, i)
     index()
     print("ok", len(G))
