@@ -192,6 +192,7 @@ a{color:inherit;}
 .kit li::before{content:'✓';position:absolute;left:2px;color:var(--green);font-weight:800;}
 .kit-for{font-size:12px;color:var(--ink2);background:var(--cream);border-radius:8px;padding:7px 10px;}
 .kit-for b{font-weight:800;}
+.kit-one{font-size:13.5px;color:var(--muted);margin:2px 0 10px;flex:1;}
 .kit-more{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:var(--ink2);}
 .opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;}
 .opt{background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:18px 20px;}
@@ -254,6 +255,7 @@ a{color:inherit;}
 .step::before{counter-increment:st;content:counter(st);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--ink2);color:#fff;font-weight:800;font-size:14px;margin-bottom:10px;}
 .step-ttl{font-size:14.5px;font-weight:800;margin-bottom:4px;}
 .step-d{font-size:12.5px;color:var(--muted);}
+.flow-note{text-align:center;font-size:13.5px;color:var(--ink2);font-weight:700;margin-top:16px;}
 
 /* FAQ */
 .faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px;}
@@ -275,6 +277,8 @@ a{color:inherit;}
 .cta-sec .cta-main{align-items:center;}
 .cta-sec .cta-note{color:rgba(255,255,255,.7);}
 .cta-sec .cta-note a{color:#FFD15C;}
+.cta-sec .cta-row{justify-content:center;}
+.cta-sec .cta-item p{color:rgba(255,255,255,.75);margin:0;}
 
 /* フッター */
 .foot-line{background:var(--white);border-top:1px solid var(--border);padding:22px 40px;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;text-align:center;}
@@ -384,9 +388,9 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
   <nav class="hdr-nav">
     <a class="nav-txt" href="price/">料金</a>
     <a class="nav-txt" href="gyoushu/">業種から探す</a>
-    <a class="nav-txt" href="#works">制作例</a>
+    <a class="nav-txt" href="#jitsurei">実例</a>
     <a class="nav-txt" href="#faq">よくある質問</a>
-    <a href="https://line.me/R/ti/p/@974udygc" class="btn-line sm" onclick="trackLineClick();">LINEで相談</a>
+    <a href="https://line.me/R/ti/p/@974udygc" class="btn-line sm" onclick="trackLineClick();">相談してみたい</a>
   </nav>
 </header>
 
@@ -448,6 +452,7 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
 <div class="jcard"><div class="j-ico" aria-hidden="true">📄</div><b>紙の書類の取り込み</b><span>撮って取り込み、整理して残す。</span><small>自社で毎日利用</small></div>
 <div class="jcard"><div class="j-ico" aria-hidden="true">🔔</div><b>発売日・イベントのお知らせ</b><span>調べて、予定表とリマインダーに入れる。</span><small>自社で毎日利用</small></div>
     </div>
+    <div class="more-links"><a href="case/yugyosen/">遊漁船のLINE予約の事例 →</a><a href="case/nail/">ネイルサロンの予約・顧客管理の事例 →</a><a href="himeji/">姫路・播磨の方へ →</a></div>
   </div>
 </section>
 <section class="strip cta-strip">
@@ -496,11 +501,11 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
       <p class="sec-sub">月額0円。保守が必要な時だけ月3,000円。価格はすべて税込です。</p>
     </div>
     <div class="kit-grid fade-in">
-      <div class="kit main"><div class="kit-hd"><div class="kit-ico">📅</div><div class="kit-nm">予約キット</div></div><div class="kit-price">2.5万〜3万円<small> 買い切り</small></div><div class="kit-term">お渡しまで 2週間ほど</div><ul><li>LINEから日付と人数を選んで予約</li><li>予約は管理画面に自動で入る</li><li>空き状況・キャンセルもLINEで完結</li></ul><div class="kit-for"><b>向いているお店：</b>サロン・整体・釣り船・教室</div><a class="kit-more" href="kit/line-yoyaku/">予約キットの詳細 →</a></div>
-      <div class="kit main"><div class="kit-hd"><div class="kit-ico">💬</div><div class="kit-nm">LINE受付キット</div></div><div class="kit-price">2.5万〜3万円<small> 買い切り</small></div><div class="kit-term">お渡しまで 2週間ほど</div><ul><li>問い合わせをLINEで24時間受付</li><li>よくある質問には自動で返信</li><li>要件だけをまとめて通知</li></ul><div class="kit-for"><b>向いているお店：</b>工務店・飲食・修理・相談業</div><a class="kit-more" href="kit/line-uketsuke/">LINE受付キットの詳細 →</a></div>
-      <div class="kit"><div class="kit-hd"><div class="kit-ico">📒</div><div class="kit-nm">台帳キット</div></div><div class="kit-price">1.5万〜2万円<small> 買い切り</small></div><div class="kit-term">お渡しまで 2週間ほど</div><ul><li>来店履歴と売上をスマホで確認</li><li>しばらく来ていないお客さんが一覧で分かる</li><li>今使っている表計算をそのまま活かせる</li></ul><div class="kit-for"><b>向いているお店：</b>サロン・美容室・小売</div><a class="kit-more" href="kit/daicho/">台帳キットの詳細 →</a></div>
-      <div class="kit"><div class="kit-hd"><div class="kit-ico">🧾</div><div class="kit-nm">記帳キット</div></div><div class="kit-price">1万円<small> 買い切り</small></div><div class="kit-term">お渡しまで 1週間ほど</div><ul><li>レシートの写真をLINEで送るだけ</li><li>日付・金額・科目をAIが読み取って表に記入</li><li>月ごとの合計も自動で集計</li></ul><div class="kit-for"><b>向いている人：</b>個人事業主・1人で回すお店</div><a class="kit-more" href="kit/kicho/">記帳キットの詳細 →</a></div>
-      <div class="kit"><div class="kit-hd"><div class="kit-ico">📣</div><div class="kit-nm">配信キット</div></div><div class="kit-price">1万円<small> 買い切り</small></div><div class="kit-term">お渡しまで 1週間ほど</div><ul><li>お知らせをLINEで決まった日に自動配信</li><li>配信文の下書きはAIが用意</li><li>内容を確認して送るだけ</li></ul><div class="kit-for"><b>向いているお店：</b>飲食・教室・小売</div></div>
+      <div class="kit main"><div class="kit-hd"><div class="kit-ico">📅</div><div class="kit-nm">予約キット</div></div><div class="kit-price">2.5万〜3万円<small> 買い切り</small></div><div class="kit-term">お渡しまで 2週間ほど</div><p class="kit-one">LINEで日付と人数を選んで予約。管理画面に自動で入る。</p><a class="kit-more" href="kit/line-yoyaku/">くわしく →</a></div>
+      <div class="kit main"><div class="kit-hd"><div class="kit-ico">💬</div><div class="kit-nm">LINE受付キット</div></div><div class="kit-price">2.5万〜3万円<small> 買い切り</small></div><div class="kit-term">お渡しまで 2週間ほど</div><p class="kit-one">問い合わせを24時間LINEで受け、よくある質問は自動で返す。</p><a class="kit-more" href="kit/line-uketsuke/">くわしく →</a></div>
+      <div class="kit"><div class="kit-hd"><div class="kit-ico">📒</div><div class="kit-nm">台帳キット</div></div><div class="kit-price">1.5万〜2万円<small> 買い切り</small></div><div class="kit-term">お渡しまで 2週間ほど</div><p class="kit-one">来店の履歴と売上を、スマホで見られる。</p><a class="kit-more" href="kit/daicho/">くわしく →</a></div>
+      <div class="kit"><div class="kit-hd"><div class="kit-ico">🧾</div><div class="kit-nm">記帳キット</div></div><div class="kit-price">1万円<small> 買い切り</small></div><div class="kit-term">お渡しまで 1週間ほど</div><p class="kit-one">レシートを撮ってLINEで送るだけで、表に入る。</p><a class="kit-more" href="kit/kicho/">くわしく →</a></div>
+      <div class="kit"><div class="kit-hd"><div class="kit-ico">📣</div><div class="kit-nm">配信キット</div></div><div class="kit-price">1万円<small> 買い切り</small></div><div class="kit-term">お渡しまで 1週間ほど</div><p class="kit-one">お知らせを、決まった日にLINEで自動配信。</p></div>
       <div class="kit" style="background:var(--ink2);color:#fff;border-color:var(--ink2);justify-content:center;"><div class="kit-nm" style="margin-bottom:8px;">ほかの作業も、ご相談ください</div><p style="font-size:13px;color:rgba(255,255,255,.8);margin-bottom:14px;">見積・書類づくり、シフト、配車、案件管理なども、内容を聞いてお見積りします（1万円〜）。</p><a href="https://line.me/R/ti/p/@974udygc" class="btn-line sm" onclick="trackLineClick();" style="align-self:flex-start;">LINEで聞いてみる</a></div>
     </div>
     <div class="opt-grid fade-in">
@@ -512,136 +517,21 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
   </div>
 </section>
 
-<section class="sec" id="works">
-  <div class="inner">
-    <div class="fade-in">
-      <div class="sec-tag">これまでの制作例</div>
-      <h2>これまでに作った仕組みです。</h2>
-      <p class="sec-sub">「稼働中」は実際に使われている実例、「デモ」は業種ごとに作った見本です。店名や数字は伏せています。</p>
-    </div>
-    <div class="work-grid fade-in">
-      <div class="work-card">
-        <div class="mock">
-          <div class="mock-bar"><span class="mock-dot" style="background:#FF5F57"></span><span class="mock-dot" style="background:#FEBC2E"></span><span class="mock-dot" style="background:#28C840"></span></div>
-          <div class="mock-screen" style="background:#F0F9FF;">
-            <div class="mk-row"><span class="mk-chip" style="background:#0EA5E9;color:#fff;">🎣 出船カレンダー</span><span style="margin-left:auto;color:#6B7280;font-weight:700;">6月</span></div>
-            <div class="mk-cal" style="margin-bottom:2px;"><div class="mk-celh">日</div><div class="mk-celh">月</div><div class="mk-celh">火</div><div class="mk-celh">水</div><div class="mk-celh">木</div><div class="mk-celh">金</div><div class="mk-celh">土</div></div>
-            <div class="mk-cal">
-              <div class="mk-cell" style="background:#22C55E;">1<br>0</div><div class="mk-cell" style="background:#FBBF24;">2<br>8</div><div class="mk-cell" style="background:#EF4444;">3<br>満</div><div class="mk-cell" style="background:#22C55E;">4<br>2</div><div class="mk-cell" style="background:#FBBF24;">5<br>14</div><div class="mk-cell" style="background:#EF4444;">6<br>満</div><div class="mk-cell" style="background:#22C55E;">7<br>4</div>
-              <div class="mk-cell" style="background:#22C55E;">8<br>0</div><div class="mk-cell" style="background:#EF4444;">9<br>満</div><div class="mk-cell" style="background:#FBBF24;">10<br>10</div><div class="mk-cell" style="background:#22C55E;">11<br>6</div><div class="mk-cell" style="background:#FBBF24;">12<br>16</div><div class="mk-cell" style="background:#22C55E;">13<br>2</div><div class="mk-cell" style="background:#EF4444;">14<br>満</div>
-            </div>
-            <div class="mk-row" style="margin-top:5px;margin-bottom:3px;font-size:7px;gap:7px;"><span style="color:#22C55E;font-weight:700;">●空き</span><span style="color:#FBBF24;font-weight:700;">●残少</span><span style="color:#EF4444;font-weight:700;">●満船</span></div>
-            <div class="mk-item" style="margin-bottom:0;padding:3px 7px;"><div class="mk-row" style="margin-bottom:0;"><span style="font-weight:700;">6/4 タコ釣り</span><span style="margin-left:auto;color:#0EA5E9;font-weight:700;">残22席</span></div></div>
-          </div>
-        </div>
-        <div class="work-body">
-          <div class="work-tags2"><span class="work-biz">遊漁船</span><span class="wb live">稼働中</span></div>
-          <div class="work-ttl">予約・空き状況管理</div>
-          <div class="work-eff">✓ やり取り3往復 → 送信1回に</div><div class="work-dsc">電話で受けていた予約をLINEで完結。空き状況の確認から予約・変更・キャンセルまで自動で回ります。</div>
-        </div>
-      </div>
-      <div class="work-card">
-        <div class="mock">
-          <div class="mock-bar"><span class="mock-dot" style="background:#FF5F57"></span><span class="mock-dot" style="background:#FEBC2E"></span><span class="mock-dot" style="background:#28C840"></span></div>
-          <div class="mock-screen" style="background:#FFF5F7;">
-            <div class="mk-tabs"><div class="mk-tab" style="background:#EC4899;color:#fff;">予約</div><div class="mk-tab" style="background:#fff;color:#9CA3AF;">顧客</div><div class="mk-tab" style="background:#fff;color:#9CA3AF;">売上</div></div>
-            <div class="mk-item"><div class="mk-row" style="margin-bottom:1px;"><span style="font-weight:700;">10:00 田中様</span><span class="mk-bdg" style="margin-left:auto;background:#FCE7F3;color:#BE185D;">90分</span></div><div style="color:#9CA3AF;">ジェル / オフ込・¥6,500</div></div>
-            <div class="mk-item"><div class="mk-row" style="margin-bottom:1px;"><span style="font-weight:700;">13:30 佐藤様</span><span class="mk-bdg" style="margin-left:auto;background:#FCE7F3;color:#BE185D;">120分</span></div><div style="color:#9CA3AF;">フット / アート・¥8,000</div></div>
-            <div class="mk-item" style="margin-bottom:6px;"><div class="mk-row" style="margin-bottom:1px;"><span style="font-weight:700;">16:00 鈴木様</span><span class="mk-bdg" style="margin-left:auto;background:#FFECD6;color:#92400E;">新規</span></div><div style="color:#9CA3AF;">ハンド / ワンカラー・¥4,000</div></div>
-            <div class="mk-row" style="margin-bottom:0;gap:5px;"><div class="mk-stat"><div style="color:#9CA3AF;">本日売上</div><div style="font-weight:800;color:#EC4899;font-size:9px;">¥18,500</div></div><div class="mk-stat"><div style="color:#9CA3AF;">来店</div><div style="font-weight:800;color:#EC4899;font-size:9px;">3件</div></div></div>
-          </div>
-        </div>
-        <div class="work-body">
-          <div class="work-tags2"><span class="work-biz">ネイルサロン</span><span class="wb live">導入事例</span></div>
-          <div class="work-ttl">予約・顧客・売上管理</div>
-          <div class="work-eff">✓ 営業後のまとめ作業をなくした</div><div class="work-dsc">予約の受付から顧客カルテ、日々の売上集計までを1つの画面に集約。手書き管理から卒業できます。</div>
-        </div>
-      </div>
-      <div class="work-card">
-        <div class="mock">
-          <div class="mock-bar"><span class="mock-dot" style="background:#FF5F57"></span><span class="mock-dot" style="background:#FEBC2E"></span><span class="mock-dot" style="background:#28C840"></span></div>
-          <div class="mock-screen" style="background:#7FB1D9;">
-            <div class="mk-row" style="margin-bottom:6px;"><span class="mk-chip" style="background:rgba(255,255,255,0.9);color:#0F3D5C;">🧾 かんたん記帳Bot</span></div>
-            <div style="background:#fff;border-radius:6px;width:48%;height:32px;margin-bottom:5px;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.15);">🧾 📸</div>
-            <div class="mk-bubble" style="background:#9AE19D;color:#1a3a1a;margin-left:auto;border-radius:8px 8px 2px 8px;">レシート読み取り完了 ✓</div>
-            <div class="mk-bubble" style="background:#fff;color:#333;border-radius:8px 8px 8px 2px;max-width:88%;"><div style="font-weight:700;margin-bottom:1px;">記帳しました📒</div>消耗品費 ¥3,200<br>日付 6/15 / ◯◯文具店</div>
-            <div class="mk-item" style="margin-bottom:0;padding:4px 7px;background:rgba(255,255,255,0.95);"><div class="mk-row" style="margin-bottom:0;"><span style="color:#6B7280;">今月の経費</span><span style="margin-left:auto;font-weight:800;color:#0F3D5C;">¥84,500</span></div></div>
-          </div>
-        </div>
-        <div class="work-body">
-          <div class="work-tags2"><span class="work-biz">個人事業主</span><span class="wb live">自社で利用中</span></div>
-          <div class="work-ttl">確定申告・記帳の自動化</div>
-          <div class="work-eff">✓ レシートは撮って送るだけに</div><div class="work-dsc">LINEで写真を撮るだけで帳簿づけが進む仕組み。手入力と仕分けをなくし、申告準備をぐっと楽にします。</div>
-        </div>
-      </div>
-      <div class="work-card">
-        <div class="mock">
-          <div class="mock-bar"><span class="mock-dot" style="background:#FF5F57"></span><span class="mock-dot" style="background:#FEBC2E"></span><span class="mock-dot" style="background:#28C840"></span></div>
-          <div class="mock-screen" style="background:#FFFBEB;">
-            <div class="mk-row"><span class="mk-chip" style="background:#F28C28;color:#fff;">🚚 配車管理</span><span style="margin-left:auto;color:#6B7280;font-weight:700;">6/15(月)</span></div>
-            <div class="mk-item" style="padding:4px 6px;"><div class="mk-row" style="margin-bottom:1px;"><span style="width:5px;height:5px;border-radius:50%;background:#22C55E;flex-shrink:0;"></span><span style="font-weight:700;">1号車 山田</span><span class="mk-bdg" style="margin-left:auto;background:#DCFCE7;color:#166534;">運行中</span></div><div style="color:#9CA3AF;padding-left:10px;">Aエリア→Bエリア / 9:00発・3件</div></div>
-            <div class="mk-item" style="padding:4px 6px;"><div class="mk-row" style="margin-bottom:1px;"><span style="width:5px;height:5px;border-radius:50%;background:#22C55E;flex-shrink:0;"></span><span style="font-weight:700;">2号車 鈴木</span><span class="mk-bdg" style="margin-left:auto;background:#DCFCE7;color:#166534;">運行中</span></div><div style="color:#9CA3AF;padding-left:10px;">Cエリア→Dエリア / 8:30発・2件</div></div>
-            <div class="mk-item" style="padding:4px 6px;"><div class="mk-row" style="margin-bottom:1px;"><span style="width:5px;height:5px;border-radius:50%;background:#FBBF24;flex-shrink:0;"></span><span style="font-weight:700;">3号車 佐々木</span><span class="mk-bdg" style="margin-left:auto;background:#FFECD6;color:#92400E;">待機</span></div><div style="color:#9CA3AF;padding-left:10px;">次便 13:00 / Eエリア</div></div>
-            <div class="mk-row" style="margin-bottom:0;gap:5px;"><div class="mk-stat"><div style="color:#9CA3AF;">稼働</div><div style="font-weight:800;color:#F28C28;font-size:9px;">2/3台</div></div><div class="mk-stat"><div style="color:#9CA3AF;">本日配送</div><div style="font-weight:800;color:#F28C28;font-size:9px;">7件</div></div></div>
-          </div>
-        </div>
-        <div class="work-body">
-          <div class="work-tags2"><span class="work-biz">運送業</span><span class="wb demo">デモ</span></div>
-          <div class="work-ttl">シフト・配車・運行管理</div>
-          <div class="work-dsc">ドライバーのシフトと配車、運行状況をまとめて管理。紙とホワイトボードの手間をデジタルに置き換えます。</div>
-        </div>
-      </div>
-      <div class="work-card">
-        <div class="mock">
-          <div class="mock-bar"><span class="mock-dot" style="background:#FF5F57"></span><span class="mock-dot" style="background:#FEBC2E"></span><span class="mock-dot" style="background:#28C840"></span></div>
-          <div class="mock-screen" style="background:#F0FDF4;">
-            <div class="mk-row"><span class="mk-chip" style="background:#22C55E;color:#fff;">👥 案件マッチング</span><span style="margin-left:auto;color:#6B7280;font-weight:700;">今週</span></div>
-            <div class="mk-item" style="padding:5px 7px;"><div class="mk-row" style="margin-bottom:2px;"><span style="font-weight:700;">倉庫軽作業</span><span class="mk-bdg" style="margin-left:auto;background:#DCFCE7;color:#166534;">3/3名 充足</span></div><div style="color:#9CA3AF;">6/15 / 3名 確定</div></div>
-            <div class="mk-item" style="padding:5px 7px;"><div class="mk-row" style="margin-bottom:2px;"><span style="font-weight:700;">イベント設営</span><span class="mk-bdg" style="margin-left:auto;background:#FFECD6;color:#92400E;">1/2名 募集</span></div><div style="color:#9CA3AF;">6/18 / あと1名</div></div>
-            <div class="mk-item" style="padding:5px 7px;margin-bottom:5px;"><div class="mk-row" style="margin-bottom:2px;"><span style="font-weight:700;">仕分け作業</span><span class="mk-bdg" style="margin-left:auto;background:#DBEAFE;color:#1E40AF;">調整中</span></div><div style="color:#9CA3AF;">6/20 / 5名手配中</div></div>
-            <div class="mk-row" style="margin-bottom:0;gap:5px;"><div class="mk-stat"><div style="color:#9CA3AF;">稼働スタッフ</div><div style="font-weight:800;color:#22C55E;font-size:9px;">24名</div></div><div class="mk-stat"><div style="color:#9CA3AF;">今週案件</div><div style="font-weight:800;color:#22C55E;font-size:9px;">8件</div></div></div>
-          </div>
-        </div>
-        <div class="work-body">
-          <div class="work-tags2"><span class="work-biz">人材派遣</span><span class="wb demo">デモ</span></div>
-          <div class="work-ttl">案件・人材・シフト管理</div>
-          <div class="work-dsc">案件とスタッフ、シフトのマッチングを一元管理。誰がどの現場か、ひと目で把握できるようにします。</div>
-        </div>
-      </div>
-      <div class="work-card">
-        <div class="mock">
-          <div class="mock-bar"><span class="mock-dot" style="background:#FF5F57"></span><span class="mock-dot" style="background:#FEBC2E"></span><span class="mock-dot" style="background:#28C840"></span></div>
-          <div class="mock-screen" style="background:#EFF6FF;padding:0;">
-            <div style="background:linear-gradient(135deg,#1E3A8A,#3B82F6);padding:11px 10px;color:#fff;"><div style="font-size:7px;opacity:0.85;">不動産売却のご相談</div><div style="font-size:11px;font-weight:800;line-height:1.3;margin-top:1px;">その家、<br>いくらで売れる？</div><div style="background:#FBBF24;color:#1E3A8A;display:inline-block;padding:3px 10px;border-radius:10px;font-weight:800;margin-top:6px;font-size:8px;">▶ 無料査定はこちら</div></div>
-            <div style="padding:7px 9px;"><div class="mk-row" style="gap:4px;margin-bottom:5px;"><div class="mk-stat" style="padding:4px 2px;"><div style="font-weight:800;color:#1E3A8A;font-size:9px;">無料</div><div style="color:#9CA3AF;">査定</div></div><div class="mk-stat" style="padding:4px 2px;"><div style="font-weight:800;color:#1E3A8A;font-size:9px;">LINE</div><div style="color:#9CA3AF;">24時間受付</div></div><div class="mk-stat" style="padding:4px 2px;"><div style="font-weight:800;color:#1E3A8A;font-size:9px;">地域</div><div style="color:#9CA3AF;">密着</div></div></div>
-            <div style="background:#fff;border-radius:5px;padding:5px 7px;box-shadow:0 1px 2px rgba(0,0,0,0.06);"><div style="color:#9CA3AF;margin-bottom:2px;">LINEで相談</div><div style="font-weight:600;">査定の申し込みはLINEから24時間</div></div></div>
-          </div>
-        </div>
-        <div class="work-body">
-          <div class="work-tags2"><span class="work-biz">不動産</span><span class="wb demo">デモ</span></div>
-          <div class="work-ttl">集客LP・SEO制作</div>
-          <div class="work-dsc">問い合わせにつながるランディングページと検索対策。地域で見つけてもらえるようゼロから設計します。</div>
-        </div>
-      </div>
-    </div>
-    <div class="more-links fade-in"><a href="case/yugyosen/">遊漁船のLINE予約の事例 →</a><a href="case/nail/">ネイルサロンの予約・顧客管理の事例 →</a><a href="kit/line-yoyaku/">LINE予約を買い切りで（予約キット）→</a><a href="himeji/">姫路・播磨の方へ →</a></div>
-  </div>
-</section>
-
 <section class="sec white" id="flow">
   <div class="inner">
     <div class="fade-in center">
       <div class="sec-tag">ご依頼の流れ</div>
-      <h2>LINEで一言から、2週間ほどで。</h2>
-      <p class="sec-sub">打ち合わせはオンラインかLINEで。兵庫県内は、ご希望があれば出張で設定をお手伝いします。</p>
+      <h2>画面を見てから、<br class="sp">決められます。</h2>
+      <p class="sec-sub">やり取りはLINEで。お渡しまで1〜2週間です。</p>
     </div>
     <div class="flow fade-in">
-      <div class="step"><div class="step-ttl">LINEで一言</div><div class="step-d">困りごとを送ると、似た実例と費用の目安が自動で届きます。</div></div>
-      <div class="step"><div class="step-ttl">15分の無料相談</div><div class="step-d">今のやり方を聞いて、どこを仕組みにするかを決めます。</div></div>
-      <div class="step"><div class="step-ttl">お見積り</div><div class="step-d">金額を確定します。ここでやめても費用はかかりません。</div></div>
-      <div class="step"><div class="step-ttl">作ってお渡し</div><div class="step-d">1〜2週間ほどで、あなたのGoogleとLINEに組み込みます。使い方も一緒に確認します（兵庫県内は出張も可）。</div></div>
-      <div class="step"><div class="step-ttl">動作確認で完了</div><div class="step-d">月額はかかりません。保守が必要な時だけ月3,000円です。</div></div>
+      <div class="step"><div class="step-ttl">見てみたい</div><div class="step-d">業種を選ぶと、画面2枚と金額がLINEに届きます。名前はいりません。</div></div>
+      <div class="step"><div class="step-ttl">お願いします</div><div class="step-d">この形でよければ、LINEで押すだけ。2日以内に「お受けします」とご連絡します。</div></div>
+      <div class="step"><div class="step-ttl">制作シート</div><div class="step-d">店名・営業時間・よくある質問を、LINEで送っていただきます。</div></div>
+      <div class="step"><div class="step-ttl">お渡し</div><div class="step-d">あなたのGoogleとLINEに入れる手順（スマホ用）をお送りします。パスワードはお預かりしません。兵庫県内は、ご希望があれば出張で設定します。</div></div>
+      <div class="step"><div class="step-ttl">動作確認のあとにお支払い</div><div class="step-d">月額はかかりません。保守は希望時だけ月3,000円です。</div></div>
     </div>
+    <p class="flow-note fade-in">迷ったら［相談してみたい］から。<br class="sp">15分の無料相談もできます。</p>
   </div>
   <div class="flow-mock">
     <figure class="mock-phone" aria-label="LINE公式アカウントの自動返信の実際の画面例">
@@ -679,8 +569,11 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
     <h2>「もう1人ほしい」と思ったら、<br>まず一言だけ送ってください。</h2>
     <p>返信は自動で届きます。合わなければ、そのままで大丈夫です。</p>
     <div class="cta-main">
-      <a href="https://line.me/R/ti/p/@974udygc" class="btn-line lg" onclick="trackLineClick();">💬 LINEで一言相談（無料）</a>
-      <div class="cta-note">何から聞けばいいか分からない時は <a href="shindan.html">30秒の無料診断</a> へ</div>
+      <div class="cta-row">
+        <div class="cta-item"><a href="moushikomi/" class="btn-apply lg" onclick="trackMoushikomi();">見てみたい</a><p>画面2枚と金額がLINEに届く｜1分・名前なし</p></div>
+        <div class="cta-item"><a href="https://line.me/R/ti/p/@974udygc" class="btn-line lg" onclick="trackLineClick();">相談してみたい</a><p>困りごとを一言送るだけ｜すぐ自動で返事</p></div>
+      </div>
+      <div class="cta-note">届いても、頼まなければそれで終わりです。何から聞けばいいか分からない時は <a href="shindan.html">30秒の無料診断</a> へ</div>
     </div>
   </div>
 </section>
