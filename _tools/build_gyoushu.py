@@ -99,7 +99,7 @@ def price_range(price):
 def page(g, i):
     k = KITS[g["kit"]]; slug = g["slug"]; url = f"{BASE}gyoushu/{slug}/"
     apply = f"../../moushikomi/?item={g['kit']}&gyoushu={slug}"
-    title = f"{g['name']}の手間を減らすLINEの仕組み｜兵庫・{k['name']}"
+    title = f"{g['name']}の手間をAIとLINEで減らす｜兵庫県・{k['name']}"
     desc = f"兵庫県の{g['name']}向け。{plain(g['lead'])}{k['name']}は{k['price']}（税込・買い切り）。"
     mins = g["mins"]; hrs = round(mins * 22 / 60, 1); yen = round(mins * 22 / 60 * 2000 / 100) * 100
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -186,8 +186,8 @@ def page(g, i):
 
 def index():
     url = BASE + "gyoushu/"
-    title = "業種から探す｜兵庫の小さなお店・会社のLINEとAIの仕組み"
-    desc = "整体・工務店・設備屋・トリミング・貸別荘・整備など17業種の見本の画面。業種ごとの手間と、買い切りのキットの費用が分かります。"
+    title = "業種別のAI・LINE活用の見本17業種｜兵庫県の個人事業主・小さなお店"
+    desc = "兵庫県の個人事業主・小さなお店向けに、整体・工務店・設備屋・トリミング・貸別荘・整備など17業種のAIとLINEの仕組みの見本の画面。業種ごとの手間と、買い切りのキットの費用が分かります。"
     cards = "".join(f"""  <a class="gcard" href="{g['slug']}/"><img src="img/{g['slug']}_t.webp" width="480" height="591" loading="lazy" alt="{esc(g['name'])}向けの見本の画面"><b>{esc(g['name'])}</b><span>{esc(g['short'])}</span></a>
 """ for g in G)
     ld_bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
