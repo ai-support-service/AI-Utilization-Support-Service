@@ -101,7 +101,7 @@ def price_range(price):
 def page(g, i):
     k = KITS[g["kit"]]; slug = g["slug"]; url = f"{BASE}gyoushu/{slug}/"
     # 押すとLINEのトークが開き、文が入った状態になる（送ると画面2枚と金額が返る。受けは一言相談.gs の moReceive_）
-    apply = "https://line.me/R/oaMessage/%40974udygc/?" + quote(f"【見てみたい】\n商品：{k['name']}\n業種：{g['name']}")
+    apply = ask_url(g)
     title = f"{g['name']}の手間をAIとLINEで減らす｜兵庫県・{k['name']}"
     desc = f"兵庫県の{g['name']}向け。{plain(g['lead'])}{k['name']}は{k['price']}（税込・買い切り）。"
     mins = g["mins"]; hrs = round(mins * 22 / 60, 1); yen = round(mins * 22 / 60 * 2000 / 100) * 100
@@ -222,9 +222,39 @@ def index():
     h += foot(1, "../moushikomi/")
     open(os.path.join(ROOT, "gyoushu", "index.html"), "w", encoding="utf-8").write(h)
 
+def ask_url(g):
+    return "https://line.me/R/oaMessage/%40974udygc/?" + quote(f"【見てみたい】\n商品：{KITS[g['kit']]['name']}\n業種：{g['name']}")
+
+def line_page():
+    # SNSのプロフィールのリンク先（InstagramはLINEのURLを直接置けないため）。業種を押すとLINEが開く
+    url = BASE + "line/"
+    title = "業種を選ぶと、LINEに画面と金額が届く｜AI活用支援サービス"
+    desc = "業種を押すとLINEが開きます。そのまま送ると、その業種の見本の画面2枚と金額が届きます。"
+    btns = "".join(f'  <a class="gbtn" href="{ask_url(g)}" onclick="pickGyo(\'{g["slug"]}\');">{esc(g["name"])}</a>\n' for g in G)
+    h = head(title, desc, url, 1, "Line_index").replace("index,follow,max-image-preview:large,max-snippet:-1", "noindex,follow")
+    h += f"""<style>.gbtns{{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 22px;}}.gbtn{{display:flex;align-items:center;justify-content:center;text-align:center;min-height:58px;padding:8px 10px;background:var(--white);border:2px solid var(--ink2);border-radius:12px;color:var(--ink);font-weight:800;font-size:15px;line-height:1.4;text-decoration:none;}}.gbtn:active{{background:var(--amber-l);}}@media(min-width:769px){{.gbtns{{grid-template-columns:repeat(4,1fr);}}}}</style>
+<script>function pickGyo(s){{if(window.gtag)gtag('event','send_moushikomi',{{event_category:'Lead',event_label:'Line_Pick',industry:s}});}}</script>
+<main>
+<article>
+  <h1 style="word-break:keep-all;text-wrap:wrap">業種を選ぶと、<wbr>LINEに画面と<wbr>金額が届く</h1>
+  <p class="lead">押すとLINEが開きます。そのまま送ると、見本の画面2枚と金額が届きます。</p>
+  <div class="gbtns kgate">
+{btns}  </div>
+  <p class="shot-note">※見本の画面です。お店は架空で、数字は見本の数字です。届いても、頼まなければそれで終わりです。</p>
+  <div class="cta-box">
+    <div class="cta-item"><a href="{LINE}" class="btn-line lg" onclick="trackLineClick();">相談してみたい</a><p>載っていない業種の方も、困りごとを一言送るだけ</p></div>
+  </div>
+</article>
+</main>
+"""
+    h += re.sub(r'<div class="sticky-line.*?</div>\n<script>.*?</script>\n', "", foot(1, "../moushikomi/"), flags=re.S)
+    os.makedirs(os.path.join(ROOT, "line"), exist_ok=True)
+    open(os.path.join(ROOT, "line", "index.html"), "w", encoding="utf-8").write(h)
+
 if __name__ == "__main__":
     if CAP: images()
     thumbs()
     for i, g in enumerate(G): page(g, i)
     index()
+    line_page()
     print("ok", len(G))
