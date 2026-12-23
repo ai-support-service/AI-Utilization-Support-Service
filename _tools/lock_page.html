@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7K29K1LZTT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7K29K1LZTT',{'send_page_view':true,'cookie_flags':'SameSite=None;Secure'});</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="generator" content="lock_demo">
+<title>見本の画面｜AI活用支援サービス</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#FFF8F0;color:#22305A;font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-size:16px;line-height:1.8;padding:48px 20px}
+main{max-width:420px;margin:0 auto;background:#fff;border-radius:18px;padding:28px 22px;box-shadow:0 4px 24px rgba(34,48,90,.08)}
+h1{font-size:22px;line-height:1.5;margin-bottom:8px}
+label{display:block;font-weight:700;margin-top:18px}
+input{width:100%;font-size:18px;padding:14px;border:2px solid #33457A;border-radius:12px;margin-top:6px;color:#22305A;background:#fff}
+button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:#F28C28;color:#22305A;font:inherit;font-weight:800;font-size:17px}
+#m{min-height:1.8em;margin-top:10px;font-size:14px;color:#B4441A}
+p.s{font-size:14px;margin-top:14px}a{color:#33457A}
+@media (max-width:768px){body{padding:24px 16px}}
+</style>
+</head>
+<body>
+<main>
+<h1>見本の画面</h1>
+<p>ご案内した方だけにお見せしています。</p>
+<form id="f"><label for="k">合いことば</label><input id="k" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="submit">開く</button></form>
+<p id="m" role="status"></p>
+<p class="s">業種ごとの画面の画像と金額は、<a href="@@UP@@gyoushu/">業種から探す</a>で見られます。</p>
+</main>
+<script>
+(function(){
+  var S='@@S@@',I='@@I@@',N=@@N@@,C='@@C@@',K='demo_k',m=document.getElementById('m'),k=document.getElementById('k');
+  function b(s){var a=atob(s),u=new Uint8Array(a.length);for(var i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return u;}
+  function norm(s){return s.trim().toLowerCase().replace(/[-\s\u30fc\u2010-\u2015]/g,'');}
+  function open_(p,quiet){
+    m.textContent='開いています…';
+    var c=crypto.subtle;
+    return c.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']).then(function(x){
+      return c.deriveKey({name:'PBKDF2',salt:b(S),iterations:N,hash:'SHA-256'},x,{name:'AES-GCM',length:256},false,['decrypt']);
+    }).then(function(y){return c.decrypt({name:'AES-GCM',iv:b(I)},y,b(C));}).then(function(z){
+      try{localStorage.setItem(K,p);}catch(e){}
+      var h=new TextDecoder().decode(z);document.open();document.write(h);document.close();
+    }).catch(function(){
+      try{localStorage.removeItem(K);}catch(e){}
+      m.textContent=quiet?'':'合いことばが違います。';
+    });
+  }
+  document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var p=norm(k.value);if(p)open_(p,false);});
+  var s='';try{s=localStorage.getItem(K)||'';}catch(e){}
+  if(s)open_(s,true);
+})();
+</script>
+</body>
+</html>

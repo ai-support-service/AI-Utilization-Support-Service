@@ -1,6 +1,7 @@
-# 業種ページ17本と一覧（/gyoushu/）を作る。使い方：python3 _tools/build_gyoushu.py <キャプチャのフォルダ>
+# 業種ページ20本と一覧（/gyoushu/）を作る。使い方：python3 _tools/build_gyoushu.py <キャプチャのフォルダ>
 # キャプチャ：Drive「ai-lab｜業種ページ用キャプチャ」の 業種ID_1.png / 業種ID_2.png（Labが撮る）
 import sys, os, json, html, re
+from urllib.parse import quote
 from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
 from gyoushu_data import G, KITS, KOBETSU
@@ -8,6 +9,7 @@ from gyoushu_data import G, KITS, KOBETSU
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://ai-support-service.github.io/AI-Utilization-Support-Service/"
 LINE = "https://line.me/R/ti/p/@974udygc"
+H1 = {"benriya": 1066}   # 1枚目の切り取りの高さ（ふつうは960。キットの枠が長い業種だけ）
 CAP = sys.argv[1] if len(sys.argv) > 1 else None
 CSS = open(os.path.join(os.path.dirname(__file__), "page.css"), encoding="utf-8").read()
 
@@ -80,7 +82,7 @@ addEventListener('scroll',upd,{{passive:true}});addEventListener('resize',upd);u
 def images():
     os.makedirs(os.path.join(ROOT, "gyoushu", "img"), exist_ok=True)
     for g in G:
-        for n, box in (("1", (0, 0, 780, 960)), ("2", (0, 0, 780, 1100))):
+        for n, box in (("1", (0, 0, 780, H1.get(g["slug"], 960))), ("2", (0, 0, 780, 1100))):
             src = os.path.join(CAP, f"{g['slug']}_{n}.png")
             im = Image.open(src).convert("RGB").crop(box)
             im.save(os.path.join(ROOT, "gyoushu", "img", f"{g['slug']}_{n}.webp"), "WEBP", quality=72, method=6)
@@ -89,7 +91,7 @@ def images():
 def thumbs():
     # 一覧とトップのカード用の小さい画像（480×591）。_1.webp から作るので、キャプチャが無くても作り直せる
     for g in G:
-        im = Image.open(os.path.join(ROOT, "gyoushu", "img", f"{g['slug']}_1.webp")).convert("RGB")
+        im = Image.open(os.path.join(ROOT, "gyoushu", "img", f"{g['slug']}_1.webp")).convert("RGB").crop((0, 0, 780, 960))
         im.resize((480, 591), Image.LANCZOS).save(os.path.join(ROOT, "gyoushu", "img", f"{g['slug']}_t.webp"), "WEBP", quality=78, method=6)
 
 def price_range(price):
@@ -98,7 +100,8 @@ def price_range(price):
 
 def page(g, i):
     k = KITS[g["kit"]]; slug = g["slug"]; url = f"{BASE}gyoushu/{slug}/"
-    apply = f"../../moushikomi/?item={g['kit']}&gyoushu={slug}"
+    # 押すとLINEのトークが開き、文が入った状態になる（送ると画面2枚と金額が返る。受けは一言相談.gs の moReceive_）
+    apply = "https://line.me/R/oaMessage/%40974udygc/?" + quote(f"【見てみたい】\n商品：{k['name']}\n業種：{g['name']}")
     title = f"{g['name']}の手間をAIとLINEで減らす｜兵庫県・{k['name']}"
     desc = f"兵庫県の{g['name']}向け。{plain(g['lead'])}{k['name']}は{k['price']}（税込・買い切り）。"
     mins = g["mins"]; hrs = round(mins * 22 / 60, 1); yen = round(mins * 22 / 60 * 2000 / 100) * 100
@@ -128,7 +131,7 @@ def page(g, i):
   <h1>{g['h1']}</h1>
   <p class="lead">{esc(g['lead'])}</p>
   <div class="shots">
-    <figure><img src="../img/{slug}_1.webp" width="780" height="960" alt="{esc(g['name'])}向け{esc(k['name'])}のスマホ画面の見本"><figcaption>まずはここから：{esc(k['name'])}</figcaption></figure>
+    <figure><img src="../img/{slug}_1.webp" width="780" height="{H1.get(slug, 960)}" alt="{esc(g['name'])}向け{esc(k['name'])}のスマホ画面の見本"><figcaption>まずはここから：{esc(k['name'])}</figcaption></figure>
     <figure><img src="../img/{slug}_2.webp" width="780" height="1100" alt="{esc(g['name'])}向けに画面を全部入れた場合のスマホ画面の見本"><figcaption>画面を全部入れる場合（個別の仕組み）</figcaption></figure>
   </div>
   <p class="shot-note">※見本の画面です。お店は架空で、数字は見本の数字です。<span class="sp-only">横にめくると2枚目があります。</span></p>
@@ -186,8 +189,8 @@ def page(g, i):
 
 def index():
     url = BASE + "gyoushu/"
-    title = "業種別のAI・LINE活用の見本17業種｜兵庫県の個人事業主・小さなお店"
-    desc = "兵庫県の個人事業主・小さなお店向けに、整体・工務店・設備屋・トリミング・貸別荘・整備など17業種のAIとLINEの仕組みの見本の画面。業種ごとの手間と、買い切りのキットの費用が分かります。"
+    title = "業種別のAI・LINE活用の見本20業種｜兵庫県の個人事業主・小さなお店"
+    desc = "兵庫県の個人事業主・小さなお店向けに、整体・工務店・設備屋・トリミング・貸別荘・整備など20業種のAIとLINEの仕組みの見本の画面。業種ごとの手間と、買い切りのキットの費用が分かります。"
     cards = "".join(f"""  <a class="gcard" href="{g['slug']}/"><img src="img/{g['slug']}_t.webp" width="480" height="591" loading="lazy" alt="{esc(g['name'])}向けの見本の画面"><b>{esc(g['name'])}</b><span>{esc(g['short'])}</span></a>
 """ for g in G)
     ld_bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

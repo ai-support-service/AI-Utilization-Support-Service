@@ -141,7 +141,7 @@ footer a{color:var(--muted);margin:0 8px;}
 (function(){
   var LINE_ID='@974udygc';
   var ITEMS={yoyaku:'予約キット',uketsuke:'LINE受付キット',daicho:'台帳キット',kicho:'記帳キット',haishin:'配信キット',kobetsu:'個別の仕組み'};
-  var GYO={seikotsu:['治療院・整体','整体・接骨院'],koumuten:['建築・設備・修理','工務店・リフォーム'],setsubi:['建築・設備・修理','電気・水道の設備屋'],trimming:['美容・サロン・ペット','トリミング'],minshuku:['宿・観光','民宿・貸別荘'],seibi:['建築・設備・修理','自動車整備・板金'],shashin:['その他','写真館・出張撮影'],hana:['お店（飲食・小売・花）','花屋'],matsuge:['美容・サロン・ペット','まつげ・エステ'],juku:['教室・習い事','塾・習い事教室'],salon:['美容・サロン・ペット','美容室'],chintai:['事務所（士業・不動産など）','不動産・賃貸管理'],kaikei:['事務所（士業・不動産など）','会計・士業の事務所'],inshoku:['お店（飲食・小売・花）','飲食店'],chokuhan:['農業・漁業・ものづくり','農家・漁師の直販'],benriya:['建築・設備・修理','便利屋・家事代行'],koujou:['農業・漁業・ものづくり','町工場']};
+  var GYO={seikotsu:['治療院・整体','整体・接骨院'],koumuten:['建築・設備・修理','工務店・リフォーム'],setsubi:['建築・設備・修理','電気・水道の設備屋'],trimming:['美容・サロン・ペット','トリミング'],minshuku:['宿・観光','民宿・貸別荘'],seibi:['建築・設備・修理','自動車整備・板金'],shashin:['その他','写真館・出張撮影'],hana:['お店（飲食・小売・花）','花屋'],matsuge:['美容・サロン・ペット','まつげ・エステ'],juku:['教室・習い事','塾・習い事教室'],salon:['美容・サロン・ペット','美容室'],chintai:['事務所（士業・不動産など）','不動産・賃貸管理'],kaikei:['事務所（士業・不動産など）','会計・士業の事務所'],inshoku:['お店（飲食・小売・花）','飲食店'],chokuhan:['農業・漁業・ものづくり','農家・漁師の直販'],benriya:['建築・設備・修理','便利屋・家事代行'],koujou:['農業・漁業・ものづくり','町工場'],zouen:['建築・設備・修理','造園・植木'],shidashi:['お店（飲食・小売・花）','仕出し・弁当'],kaitai:['建築・設備・修理','解体工事']};
   function $(id){return document.getElementById(id);}
   function val(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:'';}
   function check(name,v){var r=document.querySelector('input[name="'+name+'"][value="'+v+'"]');if(r)r.checked=true;}
