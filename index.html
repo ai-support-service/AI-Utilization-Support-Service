@@ -19,6 +19,9 @@
       'event_label': 'HP_to_LINE_Official'
     });
   }
+  function trackNote() {
+    gtag('event', 'click_note', { 'event_category': 'Engagement', 'event_label': 'HP_to_note' });
+  }
   function trackMoushikomi() {
     gtag('event', 'click_moushikomi', { 'event_category': 'Lead', 'event_label': 'HP_to_Moushikomi' });
   }
@@ -309,6 +312,7 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
 .hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;}
 .gcard{flex:0 0 200px;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:8px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);}
 .gcard img{width:100%;height:auto;aspect-ratio:780/600;object-fit:cover;object-position:top;border-radius:10px;}
+.ncard{flex-basis:300px;}.ncard img{aspect-ratio:1280/670;object-position:center;}.one .ncard{flex:0 1 420px;}
 .gcard b{font-size:15px;line-height:1.4;}
 .gcard span{font-size:12.5px;color:var(--muted);line-height:1.5;}
 .jcard{flex:0 0 200px;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:14px;}
@@ -370,7 +374,7 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
   .sticky-line{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:200;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(34,48,90,.08);}
   .sticky-line .btn-line{width:100%;padding:14px;font-size:15.5px;}
   .strip-in{padding:22px 16px;}
-  .gcard,.jcard{flex-basis:62%;}
+  .gcard,.jcard{flex-basis:62%;}.ncard{flex-basis:80%;}.one .ncard{flex:1 1 100%;}
   .cta-row{flex-direction:column;}
   .cta-row .btn-apply,.cta-row .btn-line{width:100%;}
   .hero-r{display:none;}
@@ -472,6 +476,17 @@ footer{background:var(--white);border-top:1px solid var(--border);padding:22px 4
     </div>
   </div>
 </section>
+<!-- NOTE:START（_tools/build_note.py が作る。手で直さない） -->
+<section class="strip" id="kiji">
+  <div class="strip-in">
+    <div class="strip-h"><h2>今日から使える、AIの頼み方</h2><a href="https://note.com/ai_support_hyogo" target="_blank" rel="noopener" onclick="trackNote();">記事をすべて見る →</a></div>
+    <p class="strip-note">そのまま貼れる文つき。無料で読めます（noteの記事が開きます）。</p>
+    <div class="hscroll one">
+<a class="gcard ncard" href="https://note.com/ai_support_hyogo/n/n16cece3861dd" target="_blank" rel="noopener" onclick="trackNote();"><img src="kiji/note_01.webp" width="800" height="419" alt="" loading="lazy"><b>レシートの山をAIで表にする方法</b><span>確定申告の前に、撮ってこう頼むだけ</span></a>
+    </div>
+  </div>
+</section>
+<!-- NOTE:END -->
 
 
 <div class="trust">
