@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- GA4 -->
+<script>
+  window.addEventListener('load',function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7K29K1LZTT';document.head.appendChild(s);};var done=false;var once=function(){if(done)return;done=true;go();};['scroll','touchstart','pointerdown','keydown'].forEach(function(e){window.addEventListener(e,once,{passive:true,once:true});});setTimeout(once,5000);});
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7K29K1LZTT', { 'send_page_view': true, 'cookie_flags': 'SameSite=None;Secure' });
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>制作シート｜AI活用支援サービス</title>
+<meta name="description" content="仕組みを作る前に、お店のことを書いて送っていただく用紙です。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://ai-support-service.github.io/AI-Utilization-Support-Service/seisaku/">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="/AI-Utilization-Support-Service/fonts/mpr-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/AI-Utilization-Support-Service/fonts/mpr-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'M PLUS Rounded 1c';font-style:normal;font-weight:400 500;font-display:swap;src:url(/AI-Utilization-Support-Service/fonts/mpr-400.woff2) format('woff2');}
+@font-face{font-family:'M PLUS Rounded 1c';font-style:normal;font-weight:600 900;font-display:swap;src:url(/AI-Utilization-Support-Service/fonts/mpr-800.woff2) format('woff2');}
+:root{--cream:#FFF8F0;--white:#FFFFFF;--ink:#22305A;--ink2:#33457A;--muted:#565E6B;--border:#E5E0D8;--amber:#F28C28;--amber-l:#FFECD6;--line:#06C755;--line-d:#05A847;--shadow:0 4px 24px rgba(34,48,90,0.08);}
+*{margin:0;padding:0;box-sizing:border-box;}
+[hidden]{display:none!important;}
+body{font-size:16px;font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif;background:var(--cream);color:var(--ink);line-height:1.85;}
+a{color:var(--ink2);}
+.hdr{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 40px;}
+.crumb{max-width:720px;margin:0 auto;padding:16px 24px 0;font-size:12px;color:var(--muted);}
+.crumb a{color:var(--muted);}
+main{max-width:720px;margin:0 auto;padding:20px 24px 56px;}
+h1{font-size:30px;font-weight:800;line-height:1.4;margin-bottom:10px;text-wrap:balance;}
+.lead{font-size:15px;color:var(--muted);margin-bottom:22px;}
+.q{background:var(--white);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:14px;}
+.q-ttl{font-size:16px;font-weight:800;margin-bottom:10px;}
+.q-ttl span{display:inline-block;background:var(--ink2);color:#fff;font-size:12px;border-radius:4px;padding:1px 8px;margin-right:8px;vertical-align:2px;}
+.opts{display:flex;flex-wrap:wrap;gap:8px;}
+.opts label{cursor:pointer;}
+.opts input{position:absolute;opacity:0;pointer-events:none;}
+.opts label span{display:inline-block;border:2px solid var(--border);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;background:var(--white);}
+.opts input:checked+span{border-color:var(--amber);background:var(--amber-l);}
+.opts input:focus-visible+span{outline:3px solid var(--ink2);outline-offset:2px;}
+select,textarea,input[type=text]{width:100%;font:inherit;font-size:15px;color:var(--ink);border:2px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--white);}
+select:focus,textarea:focus,input[type=text]:focus{outline:none;border-color:var(--amber);}
+.sub{margin-top:10px;}
+select,textarea,input[type=text]{font-size:16px;}
+textarea{resize:vertical;min-height:88px;line-height:1.7;}
+.opts label span{min-height:44px;display:inline-flex;align-items:center;}
+.hint{font-size:13px;color:var(--muted);margin:-4px 0 10px;line-height:1.7;}
+.f{margin-top:12px;}
+.f label.t,.f .t{display:block;font-size:14px;font-weight:700;margin-bottom:5px;}
+.qa{border-top:1px dashed var(--border);padding-top:12px;margin-top:12px;display:flex;flex-direction:column;gap:8px;}
+.no{display:inline-block;background:var(--ink2);color:#fff;font-size:13px;font-weight:700;border-radius:4px;padding:3px 12px;margin-bottom:12px;}
+.btn-copy{font:inherit;font-size:15px;font-weight:800;color:var(--ink2);background:var(--white);border:2px solid var(--ink2);border-radius:12px;padding:12px;min-height:48px;cursor:pointer;}
+.btn-copy.ok{background:var(--amber-l);border-color:var(--amber);}
+.prev{background:var(--white);border-radius:16px;box-shadow:var(--shadow);margin-top:18px;padding:0 20px;}
+.prev summary{cursor:pointer;font-size:14.5px;font-weight:800;padding:14px 0;}
+.prev pre{font:inherit;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;padding-bottom:16px;color:var(--muted);}
+.cnt{font-size:12px;color:var(--muted);text-align:right;margin-top:4px;}
+.send{margin-top:22px;display:flex;flex-direction:column;gap:10px;align-items:stretch;}
+.btn-line{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--line);color:var(--ink);border-radius:12px;font-weight:800;font-size:17px;padding:16px 24px;text-decoration:none;box-shadow:0 6px 20px rgba(6,199,85,.28);}
+.btn-line:hover{background:var(--line-d);}
+.btn-line[aria-disabled=true]{background:#C9CED6;box-shadow:none;pointer-events:none;}
+.send p{font-size:13px;color:var(--muted);}
+.need{font-size:13px;color:#9A4A00;}
+.picked{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;}
+.picked button{font:inherit;font-size:13px;font-weight:700;color:var(--ink2);background:none;border:1px solid var(--border);border-radius:999px;padding:4px 12px;cursor:pointer;}
+.note{background:var(--amber-l);border-radius:12px;padding:14px 18px;font-size:13.5px;color:#7C4A03;margin-top:18px;}
+footer{background:var(--white);border-top:1px solid var(--border);padding:22px 24px 26px;text-align:center;font-size:12px;color:var(--muted);}
+footer a{color:var(--muted);margin:0 8px;}
+@media(max-width:768px){
+  .hdr{padding:9px 14px;}
+  .crumb{padding:12px 16px 0;}
+  main{padding:16px 16px 40px;}
+  h1{font-size:24px;}
+  .q{padding:16px;}
+  footer{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px));}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a href="../"><img src="../logo.svg" width="160" height="52" alt="AI活用支援サービス" style="height:44px;width:auto;display:block"></a>
+</header>
+<main>
+  <div class="no" id="no" hidden></div>
+  <h1>制作シート</h1>
+  <p class="lead">お店のことを書いて、LINEで送ってください。分からない所は、空けたままで大丈夫です。届いたら2日以内に、金額とお渡しまでの目安をLINEでお知らせします。</p>
+
+  <div class="q" id="item-q" role="group" aria-labelledby="t0">
+    <div class="q-ttl" id="t0">お願いするもの</div>
+    <div class="opts" id="item"></div>
+  </div>
+
+  <form id="form" autocomplete="off" hidden>
+    <div class="q">
+      <div class="q-ttl">お店のこと</div>
+      <div class="f"><label class="t" for="shop">お店・会社の名前</label><input type="text" id="shop" data-k="お店の名前" maxlength="30"></div>
+      <div class="f"><label class="t" for="hours">営業時間と、お休みの日</label><input type="text" id="hours" data-k="営業時間・休み" maxlength="60" placeholder="例：10時〜19時・水曜休み"></div>
+    </div>
+    <div id="kit"></div>
+    <div class="q">
+      <div class="q-ttl">使うもの</div>
+      <div class="f" role="group" aria-labelledby="oa-t"><div class="t" id="oa-t">お店用のLINE（LINE公式アカウント）</div><div class="opts" data-k="LINE公式" data-n="oa" data-o="ある|ない|わからない"></div></div>
+      <div class="f" role="group" aria-labelledby="gg-t"><div class="t" id="gg-t">Googleのアカウント（Gmail）</div><div class="opts" data-k="Google" data-n="gg" data-o="ある|ない|わからない"></div></div>
+      <div class="f" role="group" aria-labelledby="pc-t"><div class="t" id="pc-t">使える機械</div><div class="opts" data-k="機械" data-n="pc" data-o="スマホだけ|パソコンもある"></div></div>
+      <p class="hint" style="margin:10px 0 0">LINE公式アカウントとGoogleのアカウントは、無ければ作る所から一緒に進めます。どちらも無料で作れます。</p>
+    </div>
+    <div class="q">
+      <div class="q-ttl">入れ方</div>
+      <p class="hint">画面を見ながら一緒に、お店のGoogleとLINEに入れます。ログインはご自身でしていただくので、パスワードはお聞きしません。</p>
+      <div class="opts" data-k="入れ方" data-n="how" data-d="オンラインで一緒に" data-o="オンラインで一緒に|来てもらって一緒に（兵庫県内）|手順を見て自分で"></div>
+      <div class="f"><label class="t" for="when">一緒に入れやすい曜日と時間</label><input type="text" id="when" data-k="都合のよい時" maxlength="40" placeholder="例：平日の夜・水曜の午前"></div>
+    </div>
+    <div class="q">
+      <div class="q-ttl">ほかに伝えたいこと</div>
+      <textarea id="etc" data-k="ほかに" maxlength="150" rows="3" aria-label="ほかに伝えたいこと" placeholder="なくても大丈夫です"></textarea>
+    </div>
+    <div class="note">お客さまの名前・電話番号などの個人情報と、パスワードは書かないでください。</div>
+    <details class="prev"><summary>送る文を見る</summary><pre id="prev"></pre></details>
+    <div class="send">
+      <a id="send" class="btn-line" href="#" aria-disabled="true">💬 LINEで送る</a>
+      <p class="need" id="need">お店の名前を書くと、送れるようになります</p>
+      <button type="button" class="btn-copy" id="copy">送る文をコピーする</button>
+      <p>LINEが開くと、書いた文が入っています。そのまま送ってください。開かないときや、パソコンのときは、コピーしてLINEのトークに貼ってください。写真で送りたい物は、このあとトークに送ってもらえれば大丈夫です。</p>
+      <p>送っても、まだ注文にはなりません。金額を見て「注文します」とお返事をもらってから、作り始めます。</p>
+    </div>
+  </form>
+</main>
+<footer><a href="../">トップ</a><a href="../price/">料金</a><a href="../about/">運営者情報</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><br>© 2026 AI活用支援サービス（兵庫県）</footer>
+<script>
+(function(){
+  var LINE_ID='@974udygc';
+  var ITEMS={yoyaku:'予約キット',uketsuke:'LINE受付キット',daicho:'台帳キット',kicho:'記帳キット',haishin:'配信キット',kobetsu:'個別の仕組み'};
+  // t:'text'｜'area'｜'one'（1つ選ぶ）｜'many'（いくつでも）｜'qa'（質問と答え）
+  var Q={
+    uketsuke:[{h:'よく聞かれることと、その答え',hint:'3つから5つ。ここに書いた答えを、LINEが自動で返します。',t:'qa',n:5,ph:[['駐車場は？','お店の裏に2台'],['料金は？','60分5,000円'],['予約は要る？','なくても大丈夫'],['カードは使える？','現金だけ'],['子ども連れは？','大丈夫です']]},
+      {h:'自動で返せない質問が来たら、どこに知らせますか',t:'one',k:'知らせ先',o:['メール','LINE']}],
+    yoyaku:[{h:'予約のメニューと、かかる時間',t:'area',k:'メニューと時間',m:300,ph:'例：\nカット 60分\nカラー 90分'},
+      {h:'同じ時間に受けられる数',t:'text',k:'同時に受ける数',m:30,ph:'例：1人／1日6人まで'},
+      {h:'予約を受け付ける期間',t:'text',k:'受付の期間',m:40,ph:'例：2か月先まで・前の日の18時まで'},
+      {h:'予約のときに聞くこと',t:'many',k:'聞くこと',o:['名前','電話番号','人数','メニュー','ひとこと']},
+      {h:'予約が入ったら、どこに知らせますか',t:'one',k:'知らせ先',o:['メール','LINE']}],
+    daicho:[{h:'今は、何に書いていますか',t:'one',k:'今の記録',o:['紙・手帳','Excel','Googleの表','予約アプリ','書いていない']},
+      {h:'残したいこと',t:'many',k:'残すこと',o:['来た日','内容','金額','次の予定','ひとことメモ']},
+      {h:'ほかに残したいこと',t:'text',k:'ほかに残す',m:60,ph:'例：車の型と車検の月'},
+      {h:'「しばらく来ていない」の目安',t:'one',k:'来ていない目安',o:['1か月','2か月','3か月','半年']}],
+    kicho:[{h:'レシートを送る人の数',t:'one',k:'送る人',o:['1人','2人','3人以上']},
+      {h:'経費の分け方',hint:'今の分け方があれば、それに合わせます。あとから表で直せます。',t:'text',k:'分け方',m:80,ph:'例：仕入れ・ガソリン・消耗品・その他'},
+      {h:'集計した表の渡し先',t:'one',k:'渡し先',o:['自分で申告に使う','税理士さんに渡す','決まっていない']}],
+    haishin:[{h:'送る曜日と時間',t:'text',k:'送る時',m:40,ph:'例：毎週金曜の18時'},
+      {h:'知らせたいこと',t:'many',k:'知らせること',o:['空きとお休み','新しいメニュー・商品','季節の話','催し・お得な日']},
+      {h:'文の作り方',t:'one',k:'文の作り方',o:['AIの下書きを見て直す','自分で書く']}],
+    kobetsu:[{h:'楽にしたい作業',t:'area',k:'楽にしたい作業',m:200,ph:'例：現場ごとの追加の工事を、紙に書いて月末にまとめている'},
+      {h:'その作業を、今はどうやっていますか',t:'area',k:'今のやり方',m:200,ph:'例：手帳に書く → 事務所でExcelに入れる → 請求書を作る'},
+      {h:'使う人の数',t:'one',k:'使う人',o:['1人','2〜4人','5〜10人']}]
+  };
+  function $(i){return document.getElementById(i);}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  var q=new URLSearchParams(location.search),item=q.get('item'),no=(q.get('no')||'').replace(/\D/g,'').slice(0,5),KEY='seisaku_v1',uid=0;
+  if(!Q[item])item='';
+
+  function choices(box,type){(box.dataset.o||'').split('|').forEach(function(v){var l=el('label'),i=el('input');i.type=type;i.name=box.dataset.n;i.value=v;if(box.dataset.d===v)i.checked=true;l.appendChild(i);l.appendChild(el('span','',v));box.appendChild(l);});}
+  function field(type,o){var i=el(type==='area'?'textarea':'input');if(type!=='area')i.type='text';else i.rows=4;i.id='k'+(uid++);i.maxLength=o.m||60;if(o.ph)i.placeholder=o.ph;return i;}
+  function build(){
+    var k=$('kit');k.textContent='';uid=0;
+    Q[item].forEach(function(o){
+      var d=el('div','q'),t=el('div','q-ttl',o.h);t.id='h'+(uid++);d.appendChild(t);if(o.hint)d.appendChild(el('p','hint',o.hint));
+      if(o.t==='qa'){for(var n=0;n<o.n;n++){var w=el('div','qa'),a=field('text',{m:30,ph:'質問'+(n+1)+'（例：'+o.ph[n][0]+'）'}),b=field('text',{m:80,ph:'答え（例：'+o.ph[n][1]+'）'});a.setAttribute('aria-label','聞かれること'+(n+1));b.setAttribute('aria-label','答え'+(n+1));a.dataset.q=n+1;b.dataset.a=n+1;w.appendChild(a);w.appendChild(b);d.appendChild(w);}}
+      else if(o.t==='one'||o.t==='many'){var c=el('div','opts');c.dataset.k=o.k;c.dataset.n='c'+(uid++);c.dataset.o=o.o.join('|');c.setAttribute('role','group');c.setAttribute('aria-labelledby',t.id);choices(c,o.t==='one'?'radio':'checkbox');d.appendChild(c);}
+      else{var i=field(o.t,o);i.dataset.k=o.k;i.setAttribute('aria-labelledby',t.id);d.appendChild(i);}
+      k.appendChild(d);
+    });
+    $('form').hidden=false;
+  }
+  function one(v){return String(v).replace(/[ \t　]+/g,' ').trim();}
+  function text(){
+    var L=['【制作シート】'+(no?'No.'+no:''),'商品：'+ITEMS[item]];
+    [].forEach.call(document.querySelectorAll('#form [data-k],#form [data-q]'),function(e){
+      if(e.dataset.q){var a=document.querySelector('[data-a="'+e.dataset.q+'"]'),x=one(e.value),y=one(a.value);if(x||y)L.push('Q'+e.dataset.q+'：'+(x||'（空き）')+' → '+(y||'（空き）'));return;}
+      var v;if(e.classList.contains('opts'))v=[].map.call(e.querySelectorAll('input:checked'),function(i){return i.value;}).join('・');
+      else v=e.tagName==='TEXTAREA'?e.value.split(/\n/).map(one).filter(Boolean).join('／'):one(e.value);
+      if(v)L.push(e.dataset.k+'：'+v);});
+    return L.join('\n');
+  }
+  function save(){try{var o={};[].forEach.call(document.querySelectorAll('#form input,#form textarea'),function(e,i){o[i]=/radio|checkbox/.test(e.type)?e.checked:e.value;});localStorage.setItem(KEY+item,JSON.stringify(o));}catch(e){}}
+  function load(){try{var o=JSON.parse(localStorage.getItem(KEY+item)||'null');if(!o)return;[].forEach.call(document.querySelectorAll('#form input,#form textarea'),function(e,i){if(o[i]==null)return;if(/radio|checkbox/.test(e.type))e.checked=o[i];else e.value=o[i];});}catch(e){}}
+  function update(){
+    if(!item)return;var t=text(),ok=!!one($('shop').value),b=$('send');
+    $('prev').textContent=t;$('need').hidden=ok;b.setAttribute('aria-disabled',ok?'false':'true');
+    b.href=ok?'https://line.me/R/oaMessage/'+encodeURIComponent(LINE_ID)+'/?'+encodeURIComponent(t):'#';
+  }
+  function start(){$('no').textContent=(no?'No.'+no+'｜':'')+ITEMS[item];$('no').hidden=false;$('item-q').hidden=true;build();load();update();}
+  [].forEach.call(document.querySelectorAll('#form .opts'),function(b){choices(b,'radio');});
+  Object.keys(ITEMS).forEach(function(k){var l=el('label'),i=el('input');i.type='radio';i.name='item';i.value=k;l.appendChild(i);l.appendChild(el('span','',ITEMS[k]));$('item').appendChild(l);});
+  $('item').addEventListener('change',function(e){item=e.target.value;start();});
+  $('form').addEventListener('input',function(){save();update();});
+  $('form').addEventListener('change',function(){save();update();});
+  $('form').addEventListener('submit',function(e){e.preventDefault();});
+  $('send').addEventListener('click',function(e){if(this.getAttribute('aria-disabled')==='true'){e.preventDefault();return;}if(window.gtag)gtag('event','send_seisaku',{event_category:'Lead',event_label:'Seisaku_Send',item:item});});
+  $('copy').addEventListener('click',function(){var b=this,t=text();
+    function ok(){b.textContent='コピーしました';b.classList.add('ok');setTimeout(function(){b.textContent='送る文をコピーする';b.classList.remove('ok');},1800);}
+    function old(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))ok();}catch(e){}a.remove();}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,old);else old();});
+  if(item)start();
+})();
+</script>
+</body>
+</html>
