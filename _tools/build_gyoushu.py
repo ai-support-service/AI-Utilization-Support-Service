@@ -9,6 +9,7 @@ from gyoushu_data import G, KITS, KOBETSU
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://ai-support-service.github.io/AI-Utilization-Support-Service/"
 LINE = "https://line.me/R/ti/p/@974udygc"
+BUNREI = {"seikotsu": '<a href="../../bunrei/seitai-denwa/">電話に出られないときの文例 →</a>\n', "trimming": '<a href="../../bunrei/trimming/">トリミングの案内の文例 →</a>\n'}   # 文例ページへの1行
 H1 = {"benriya": 1066}   # 1枚目の切り取りの高さ（ふつうは960。キットの枠が長い業種だけ）
 CAP = sys.argv[1] if len(sys.argv) > 1 else None
 CSS = open(os.path.join(os.path.dirname(__file__), "page.css"), encoding="utf-8").read()
@@ -131,8 +132,8 @@ def page(g, i):
   <h1>{g['h1']}</h1>
   <p class="lead">{esc(g['lead'])}</p>
   <div class="shots">
-    <figure><img src="../img/{slug}_1.webp" width="780" height="{H1.get(slug, 960)}" alt="{esc(g['name'])}向け{esc(k['name'])}のスマホ画面の見本"><figcaption>まずはここから：{esc(k['name'])}</figcaption></figure>
-    <figure><img src="../img/{slug}_2.webp" width="780" height="1100" alt="{esc(g['name'])}向けに画面を全部入れた場合のスマホ画面の見本"><figcaption>画面を全部入れる場合（個別の仕組み）</figcaption></figure>
+    <figure><img src="../img/{slug}_1.webp" width="780" height="{H1.get(slug, 960)}" alt="{esc(g['name'])}向け{esc(k['name'])}のスマホ画面の見本"><figcaption>1枚目：{esc(k['name'])}の形</figcaption></figure>
+    <figure><img src="../img/{slug}_2.webp" width="780" height="1100" alt="{esc(g['name'])}向けに画面を全部入れた場合のスマホ画面の見本"><figcaption>2枚目：キットに画面を足した形</figcaption></figure>
   </div>
   <p class="shot-note">※見本の画面です。お店は架空で、数字は見本の数字です。<span class="sp-only">横にめくると2枚目があります。</span></p>
 
@@ -146,12 +147,12 @@ def page(g, i):
 
   <h2>費用</h2>
   <div class="kit">
-    <div class="kit-nm">まずはここから：{esc(k['name'])}</div>
+    <div class="kit-nm">1枚目の形：{esc(k['name'])}</div>
     <div class="kit-price">{esc(k['price'])}<small>（税込・買い切り）</small></div>
     <div class="kit-note">月額0円｜保守は希望時のみ月3,000円｜<a href="{kit_link}">{esc(k['name'])}のくわしい中身</a></div>
   </div>
   <div class="kit sub">
-    <div class="kit-nm">画面を全部入れる場合：個別の仕組み</div>
+    <div class="kit-nm">2枚目の形：キットに画面を足す</div>
     <div class="kit-price sm">{esc(KOBETSU)}</div>
   </div>
   <p class="calc">試算：この手間が1日{mins}分あるとして、月22日で約{hrs}時間。時給2,000円で、月{yen:,}円分の手間です。</p>
@@ -170,7 +171,7 @@ def page(g, i):
 
   <h2>ほかの業種</h2>
   <div class="related">
-{''.join(f'<a href="../{x["slug"]}/">{esc(x["name"])} →</a>' + chr(10) for x in rel)}<a href="../">すべての業種を見る →</a>
+{BUNREI.get(slug, '')}{''.join(f'<a href="../{x["slug"]}/">{esc(x["name"])} →</a>' + chr(10) for x in rel)}<a href="../">すべての業種を見る →</a>
   </div>
   <div class="end-cta">
     <h2>うちの場合はどうなる？</h2>
